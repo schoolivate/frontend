@@ -9,214 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background: whitesmoke;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      color: #333;
-    }
-
-    header {
-      background: #ffffff;
-      padding: 15px 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-      z-index: 10;
-    }
-
-    .logo {
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: #333;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo-icon {
-      width: 24px;
-      height: 24px;
-      fill: #333;
-    }
-
-    .nav-buttons {
-      display: flex;
-      gap: 10px;
-    }
-
-    .nav-buttons button {
-      background: transparent;
-      border: 2px solid #4a90e2;
-      color: #4a90e2;
-      padding: 8px 18px;
-      margin-left: 10px;
-      border-radius: 20px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .nav-buttons button:hover,
-    .nav-buttons button.active {
-      background: #4a90e2;
-      color: #ffffff;
-    }
-
-    .slider-container {
-      flex: 1;
-      display: flex;
-      width: 200%;
-      height: 100%;
-      transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
-    }
-
-    .slide {
-      width: 50%;
-      height: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 40px;
-    }
-
-    .book-container {
-      background: #ffffff;
-      padding: 40px;
-      border: 2px solid #333;
-      border-radius: 8px;
-      max-width: 500px;
-      width: 100%;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      position: relative;
-    }
-
-    #homepage {
-      text-align: center;
-    }
-
-    #homepage h1 {
-      margin-bottom: 15px;
-      color: #333;
-      font-size: 2rem;
-    }
-
-    #homepage p {
-      margin-bottom: 25px;
-      color: #666;
-    }
-
-    #login {
-      max-width: 400px;
-    }
-
-    #login h1 {
-      margin-bottom: 20px;
-      text-align: center;
-      color: #333;
-      font-size: 1.8rem;
-    }
-
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 6px;
-      color: #333;
-      font-weight: 500;
-    }
-
-    input {
-      width: 100%;
-      padding: 8px 4px;
-      background: whitesmoke;
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      outline: 0;
-      border: 0;
-      border-bottom: 1px solid black;
-      transition: background 0.3s ease;
-      font-size: 1rem;
-      color: #333;
-    }
-
-    input:active,
-    input:focus {
-      border-bottom: 2px solid black;
-      background: lightgrey;
-    }
-
-    input:hover {
-      background: lightgrey;
-    }
-
-    .btn-action {
-      background: #4a90e2;
-      color: #fff;
-      padding: 10px 24px;
-      border: none;
-      border-radius: 6px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      width: 100%;
-      margin-top: 10px;
-      transition: background 0.3s;
-    }
-
-    .btn-action:hover {
-      background: #357abd;
-    }
-
-    .toast-message {
-      position: fixed;
-      bottom: -100px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #333;
-      color: #fff;
-      padding: 12px 24px;
-      border-radius: 6px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-      transition: bottom 0.4s ease;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .toast-message.show {
-      bottom: 30px;
-    }
-
-    .flourish {
-      color: #4a90e2;
-      margin: 10px 0;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 12px 15px;
-      }
-      .slide {
-        padding: 15px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -238,18 +31,18 @@
     <section class="slide">
       <div id="homepage" class="book-container">
         <div class="flourish">✦</div>
-        <h1 id="hello">Welcome to Schoolivate</h1>
-        <p>A refined sanctuary where thoughts are penned, stories are bound, and every opinion finds its rightful page, speak freely ""</p>
-        <button class="btn-action" onclick="goToSlide(1)">Open Login Journal</button>
+        <h1 id="hello">Welcome to be fucked</h1>
+        <p>Un santuario refinado donde los pensamientos se escriben, las historias se encuadernan y cada opinión encuentra su página legítima; habla con libertad, pero no demasiado</p>
+        <button class="btn-action" onclick="goToSlide(1)">Abrir diario de inicio de sesión</button>
       </div>
     </section>
 
     <section class="slide">
       <div id="login" class="book-container">
-        <h1 id="log">Member Login</h1>
+        <h1 id="log">Membero Login</h1>
         <form onsubmit="handleLogin(event)">
           <div class="form-group">
-            <label for="email">Name</label>
+            <label for="email">Nomero</label>
             <input type="text" id="email" placeholder="Enter your name" required />
           </div>
           <div class="form-group">
@@ -268,40 +61,7 @@
     <span id="toast-text">Successfully authenticated!</span>
   </div>
 
-  <script>
-    function goToSlide(slideIndex) {
-      const slider = document.getElementById('slider');
-      const navHome = document.getElementById('nav-home');
-      const navLogin = document.getElementById('nav-login');
-
-      slider.style.transform = `translateX(-${slideIndex * 50}%)`;
-
-      if (slideIndex === 0) {
-        navHome.classList.add('active');
-        navLogin.classList.remove('active');
-      } else {
-        navLogin.classList.add('active');
-        navHome.classList.remove('active');
-      }
-    }
-
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastText = document.getElementById('toast-text');
-      toastText.textContent = message;
-      toast.classList.add('show');
-      
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3500);
-    }
-
-    function handleLogin(event) {
-      event.preventDefault();
-      const email = document.getElementById('email').value;
-      showToast(`Welcome back, ${email || 'Scholar'}!`);
-    }
-  </script>
-
+  <script src="main.js"></script>
+ 
 </body>
 </html>
