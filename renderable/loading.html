@@ -130,7 +130,7 @@
                 background-repeat: no-repeat;
                 background-position: center;
             }
-            @media not (prefers-reduced-motion: reduce){
+            @media (prefers-reduced-motion: no-preference){
                 #page-loading-screen-animation.active {
                     animation: loader-centerWipe var(--loader-wipe-duration) cubic-bezier(0.77, 0, 0.175, 1) forwards, loader-breathe 2.4s ease-in-out var(--loader-wipe-duration) infinite;
                 }
