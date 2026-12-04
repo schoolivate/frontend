@@ -12,7 +12,7 @@ function fillTemplate(template,lang,url,realPath,langData,cookies){
     return template
         .replaceAll("[[[LOADING_STYLES]]]",loadingSTYLES)
         .replaceAll("[[[LOADING_HTML]]]",loadingHTML)
-        .replaceAll("[[[CONTENT_HTML]]]",renderables[realPath.endsWith("/")?realPath+"index.html":realPath+"/index.html"])
+        .replaceAll("[[[CONTENT_HTML]]]",renderables[realPath=="/"?"home.html":realPath.replace(/^\//,"").endsWith("/")?realPath.replace(/^\//,"")+"index.html":realPath.replace(/^\//,"")+"/index.html"])
         .replaceAll("[[[LANG]]]",lang.code)
         .replaceAll("[[[DIR]]]",lang.rtl?"rtl":"ltr")
         .replaceAll("[[[LANG_AREA]]]",lang.code+"_"+lang.region)
