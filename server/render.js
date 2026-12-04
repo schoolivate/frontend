@@ -103,9 +103,10 @@ export async function renderURL(url, request, langData, cookies){
     : cleanPath === "" || cleanPath.endsWith("/")
         ? `${cleanPath}index.html`
         : `${cleanPath}/index.html`;
-    const template=isText?renderables["index.html"]:null;
-    const data = isText?fillTemplate(template,langData.languages.find(lang=>lang.code==langUsed||lang.code+"-"+lang.region==langUsed),url,realPath,langData,cookies):null;
+    const template=isText?renderables[filepath]:null;
+    var data = isText?fillTemplate(template,langData.languages.find(lang=>lang.code==langUsed||lang.code+"-"+lang.region==langUsed),url,realPath,langData,cookies):null;
     if(!hasFileExtension){
+        data=fillTemplate(renderables["index.html"],langData.languages.find(lang=>lang.code==langUsed||lang.code+"-"+lang.region==langUsed),url,realPath,langData,cookies)
         const {document} = parseHTML(data);
         const i18n = new I18N(document,{
             getSupport:code=>Boolean(langData.languages.find(lang=>lang.code==code||lang.code+"-"+lang.region==code)),
