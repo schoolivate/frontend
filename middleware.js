@@ -28,7 +28,7 @@ export default async function middleware(request) {
             return [key, v.join('=')];
         })
     )
-    if (languageUsed&&routes.includes(url.pathname.replace(/^\/[^\/]+/,"")||"/")) return await renderURL(url, request, langData, cookies);
+    if (languageUsed&&routes.includes(url.pathname.replace(/^\/[^\/]+/,"")+(url.pathname.endsWith("/")?"":"/")||"/")) return await renderURL(url, request, langData, cookies);
     if (languageUsed&&url.pathname.endsWith(".lang")) {
         const content=renderables[url.pathname.replace(/^\/[^\/]+\/?/,"")];
         return content?new Response(content,{status:200}):null;
