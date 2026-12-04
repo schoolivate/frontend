@@ -1,0 +1,14 @@
+:lang(en) {
+                font-family: var(--font-en), var(--font-ar), var(--font-ja), sans-serif;
+                line-height: 1.5;
+            }
+            :lang(ar) {
+                font-family: var(--font-ar), var(--font-en), var(--font-ja), sans-serif;
+                font-size: 1.0625rem;
+                line-height: 1.75;
+            }
+            :lang(ja) {
+                font-family: var(--font-ja), var(--font-en), var(--font-ar), sans-serif;
+                line-height: 1.75;
+                letter-spacing: 0.03em;
+            }

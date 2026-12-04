@@ -21,7 +21,8 @@ function fillTemplate(template,lang,url,realPath,langData,cookies){
         .replaceAll("[[[DARK_THEME_COLOR]]]",dark_theme_color)
         .replaceAll("[[[THEME]]]",cookies["schoolivate_theme"]||"system")
         .replaceAll("[[[LOADING_STYLES]]]",loadingSTYLES)
-        .replaceAll("[[[LOADING_HTML]]]",loadingHTML);
+        .replaceAll("[[[LOADING_HTML]]]",loadingHTML)
+        .replaceAll("[[[LANG_FONT_STYLES]]]",renderables["lang.styles.css"]);
 }
 function generateAlternates(langData,lang,url,realPath){
     function once(language, target){
