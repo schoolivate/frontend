@@ -10,6 +10,9 @@ const light_theme_color=loadingDocument.querySelector("#light-theme-color").getA
 const dark_theme_color=loadingDocument.querySelector("#dark-theme-color").getAttribute("content");
 function fillTemplate(template,lang,url,realPath,langData,cookies){
     return template
+        .replaceAll("[[[LOADING_STYLES]]]",loadingSTYLES)
+        .replaceAll("[[[LOADING_HTML]]]",loadingHTML)
+        .replaceAll("[[[CONTENT_HTML]]]",renderables[realPath.replace(/^\/|\/$/g,"")?realPath.replace(/^\/|\/$/g,"")+"/index.html":"home.html"]||"")
         .replaceAll("[[[LANG]]]",lang.code)
         .replaceAll("[[[DIR]]]",lang.rtl?"rtl":"ltr")
         .replaceAll("[[[LANG_AREA]]]",lang.code+"_"+lang.region)
@@ -20,8 +23,6 @@ function fillTemplate(template,lang,url,realPath,langData,cookies){
         .replaceAll("[[[LIGHT_THEME_COLOR]]]",light_theme_color)
         .replaceAll("[[[DARK_THEME_COLOR]]]",dark_theme_color)
         .replaceAll("[[[THEME]]]",cookies["schoolivate_theme"]||"system")
-        .replaceAll("[[[LOADING_STYLES]]]",loadingSTYLES)
-        .replaceAll("[[[LOADING_HTML]]]",loadingHTML)
         .replaceAll("[[[LANG_FONT_STYLES]]]",renderables["lang.styles.css"]);
 }
 function generateAlternates(langData,lang,url,realPath){
