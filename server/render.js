@@ -103,7 +103,7 @@ export async function renderURL(url, request, langData, cookies){
     : cleanPath === "" || cleanPath.endsWith("/")
         ? `${cleanPath}index.html`
         : `${cleanPath}/index.html`;
-    const template=isText?"index.html":null;
+    const template=isText?renderables["index.html"]:null;
     const data = isText?fillTemplate(template,langData.languages.find(lang=>lang.code==langUsed||lang.code+"-"+lang.region==langUsed),url,realPath,langData,cookies):null;
     if(!hasFileExtension){
         const {document} = parseHTML(data);
