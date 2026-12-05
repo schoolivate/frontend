@@ -40,7 +40,7 @@ export default async function middleware(request) {
     if (languageUsed&&url.pathname.match(/\/[^\/]+\/lang\.config\.json/)?.length>0) {
         const content=renderables["lang.config.json"];
         url.pathname="/lang.config.json";
-        return content?new Response.redirect(url,302):null;
+        return content?Response.redirect(url,302):null;
     }
     if (url.pathname=="/lang.config.json") {
         const content=renderables["lang.config.json"];
