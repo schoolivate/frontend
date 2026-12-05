@@ -31,6 +31,7 @@ export default async function middleware(request) {
     const hasFileExtension = /\.[a-zA-Z0-9]+$/.test(url.pathname);
     if (languageUsed&&routes.includes(url.pathname.replace(/^\/[^\/]+/,"")+(url.pathname.endsWith("/")?"":hasFileExtension?"":"/")||"/")) return await renderURL(url, request, langData, cookies);
     if (languageUsed&&url.pathname.endsWith(".lang")) {
+        console.log(url.pathname.replace(/^\/[^\/]+\/?/,""));
         const content=renderables[url.pathname.replace(/^\/[^\/]+\/?/,"")];
         return content?new Response(content,{status:200}):null;
     }
