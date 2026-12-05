@@ -36,7 +36,6 @@ export default async function middleware(request) {
     }
     if (url.pathname.endsWith(".lang")) {
         const content=renderables[url.pathname.replace(/^\//,"")];
-        console.log(url.pathname.replace(/^\//,""));
         return content?new Response(content,{status:200}):null;
     }
     if (languageUsed&&url.pathname.match(/\/[^\/]+\/lang\.config\.json/)?.length>0) {

@@ -106,7 +106,6 @@ export async function renderURL(url, request, langData, cookies){
     const template=isText?renderables[filepath]:null;
     var data = isText?fillTemplate(template,langData.languages.find(lang=>lang.code==langUsed||lang.code+"-"+lang.region==langUsed),url,realPath,langData,cookies):null;
     if(!hasFileExtension){
-        console.log("1");
         data=fillTemplate(renderables["index.html"],langData.languages.find(lang=>lang.code==langUsed||lang.code+"-"+lang.region==langUsed),url,realPath,langData,cookies);
         const {document} = parseHTML(data);
         const i18n = new I18N(document,{
@@ -124,7 +123,6 @@ export async function renderURL(url, request, langData, cookies){
             }
         });
     } else if (isText) {
-        console.log("2");
         const genericI18n = new I18N(null,{
             getSupport:code=>Boolean(langData.languages.find(lang=>lang.code==code||lang.code+"-"+lang.region==code)),
             getData:code=>fillTemplate(renderables[realPath.replace(/^\/+|[^/]+$/g, "") + langData.languages.find(l => l.code == code || l.code + "-" + l.region == code).lang_file],langData.languages.find(lang=>lang.code==langUsed||lang.code+"-"+lang.region==langUsed),url,realPath,langData,cookies),
@@ -142,7 +140,6 @@ export async function renderURL(url, request, langData, cookies){
             headers: genericHeaders
         });
     } else {
-        console.log("3");
         const genericHeaders = new Headers();
         genericHeaders.set("content-type",type);
         return new Response(renderables[realPath.replace(/^\//,"")], {
