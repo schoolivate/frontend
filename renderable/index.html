@@ -47,10 +47,11 @@
     </head>
     <body>[[[LOADING_HTML]]]
 [[[CONTENT_HTML]]]
-        <script src="/lib/loader.js"></script>
         <script>
-            (function(){
+            (async function(){
+                const Laoder=(await import("/lib/loader.js")).default;
                 const loader=new Loader();
+                console.log(loader);
             })();
         </script>
     </body>

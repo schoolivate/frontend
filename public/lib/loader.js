@@ -1,4 +1,4 @@
-class Loader{
+export default class Loader{
     #parts;#cacheBust;#cacheBustLength;
     constructor(parts,cacheBust,cacheBustLength){
         this.#parts=parts||[];
