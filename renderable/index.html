@@ -60,6 +60,15 @@
                 Object.defineProperty(i,"outerHTML",{
                     get:()=>o=true
                 });
+                Object.defineProperty(i,"localName",{
+                    get:()=>o=true
+                });
+                Object.defineProperty(i,"nodeName",{
+                    get:()=>o=true
+                });
+                Object.defineProperty(i,"tagName",{
+                    get:()=>o=true
+                });
                 console.log(i);
                 if(o) alert("Devtools open");
             })();
