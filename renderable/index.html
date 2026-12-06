@@ -48,7 +48,15 @@
     <body>[[[LOADING_HTML]]]
 [[[CONTENT_HTML]]]
         <script>
-            (async function(){
+            (()=>{
+                const i={};
+                var o=false;
+                Object.defineProperty(i,"toString",{
+                    get:()=>o=true
+                });
+                if(o) alert("Devtools open");
+            })();
+            (async()=>{
                 const Loader=(await import("/lib/loader.js")).default;
                 const loader=new Loader();
                 console.log(loader);
