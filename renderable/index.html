@@ -54,6 +54,12 @@
                 Object.defineProperty(i,"toString",{
                     get:()=>o=true
                 });
+                Object.defineProperty(i,"innerHTML",{
+                    get:()=>o=true
+                });
+                Object.defineProperty(i,"outerHTML",{
+                    get:()=>o=true
+                });
                 console.log(i);
                 if(o) alert("Devtools open");
             })();
