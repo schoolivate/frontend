@@ -2,7 +2,7 @@ export default class Loader{
     #parts;#cacheBust;#cacheBustLength;
     constructor(parts,cacheBust,cacheBustLength){
         this.#parts=parts||[];
-        this.#cacheBust=cacheBust|"c";
+        this.#cacheBust=cacheBust||"c";
         this.#cacheBustLength=cacheBustLength||30;
     }
     async load(callback=(data)=>{}){
