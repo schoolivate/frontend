@@ -50,7 +50,18 @@
         <script>
             (async()=>{
                 const Loader=(await import("/lib/loader.js")).default;
-                const loader=new Loader();
+                const loader=new Loader([
+                    {
+                        type:"css",
+                        href:"/assets/css/main.css",
+                        sync:true
+                    },
+                    {
+                        type:"script",
+                        src:"/lib/i18n.js",
+                        sync:true
+                    }
+                ]);
                 console.log(loader);
             })();
         </script>
