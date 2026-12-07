@@ -1,0 +1,1 @@
+/*handles <a> clicks and history stack.*/

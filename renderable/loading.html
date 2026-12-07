@@ -159,6 +159,37 @@
                     mask-position: center;
                     animation: loader-sweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) var(--loader-wipe-duration) infinite;
                 }
+                #page-loading-screen-progress{
+                    width: 200px;
+                    height: 35px;
+                    border-radius: 17.5px;
+                    border: 2px solid var(--border-default);
+                    background: var(--surface-sunken);
+                    overflow: hidden;
+                }
+                #page-loading-screen-progress-value{
+                    height:100%;
+                    background: var(--accent-solid);
+                    transition: width 0.3s linear;
+                }
+                #page-loading-screen-error{
+                    width: 200px;
+                    padding: 7px;
+                    border: 3px solid var(--danger-border);
+                    color: var(--danger-text);
+                    background: var(--danger-bg);
+                    transition: background 0.5s linear;
+                }
+                #page-loading-screen-error:hover{
+                    background: var(--danger-bg-hover);
+                }
+                #page-loading-screen-error:empty{
+                    width: 0px;
+                    height: 0px;
+                    margin: 0px;
+                    padding: 0px;
+                    border-width: 0px;
+                }
                 @keyframes loader-centerWipe {
                     0% {
                         clip-path: inset(0 50% 0 50%);
@@ -195,6 +226,10 @@
                 <span id="page-loading-screen-title">
                     <span class="loading-spinner" aria-hidden="true"></span><span data-i18n="text=loading.title"></span>
                 </span>
+                <div aria-hidden="true" id="page-loading-screen-progress">
+                    <div style="width: 0%;" id="page-loading-screen-progress-value"></div>
+                </div>
+                <div aria-role="alert" id="page-loading-screen-error"></div>
             </div>
         </div>
     </body>
