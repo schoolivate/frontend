@@ -45,7 +45,7 @@ export default class Loader{
     #prepareURL(url){
         url=String(url).trim();
         if(url.startsWith("data:")) return url;
-        if((!/https?:\/\/.+/.test(url)&&!url.startsWith("/")))url=window.location.origin+(url.startsWith("/")?url:"/"+url);
+        if(!/https?:\/\/.+/.test(url))url=window.location.origin+(url.startsWith("/")?url:"/"+url);
         else if(this.#cacheBust?.trim()){
             const parsed=new URL(url);
             parsed.searchParams.append(this.#cacheBust.trim(),this.#generateCacheBust(this.#cacheBustLength));
