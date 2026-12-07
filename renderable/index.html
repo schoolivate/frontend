@@ -70,8 +70,7 @@
                 try{
                     await loader.load((i,total)=>document.getElementById("page-loading-screen-progress-value").style.width=((i+1)/total*100)+"%");
                 }catch(error){
-                    document.getElementById("page-loading-screen-error").innerText="Error Loading/خطأ في التحميل: "+error.message+"\n\nPlease reload the page. / يُرجى إعادة تحميل الصفحة.";
-                    document.getElementById("page-loading-screen-progress-value").style.background="var(--danger-bg)";
+                    document.getElementById("page-loading-screen-error").innerText="Error Loading/خطأ في التحميل: "+error+"\n\nPlease reload the page. / يُرجى إعادة تحميل الصفحة.";
                 }
             })();
         </script>
