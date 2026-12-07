@@ -46,7 +46,11 @@
         <style>[[[LOADING_STYLES]]]</style>
     </head>
     <body>[[[LOADING_HTML]]]
+        <div id="root" inert>
+            <nav id="nav-bar"></nav>
 [[[CONTENT_HTML]]]
+            <footer id="footer"></footer>
+        </div>
         <script>
             (async()=>{
                 const Loader=(await import("/lib/loader.js")).default;
@@ -69,6 +73,7 @@
                 ]);
                 try{
                     await loader.load((i,total)=>document.getElementById("page-loading-screen-progress-value").style.width=((i+1)/total*100)+"%");
+                    document.getElementById("root").removeAttribute("inert");
                 }catch(error){
                     document.getElementById("page-loading-screen-error").innerText="Error Loading/خطأ في التحميل: "+(error.message||error.error?.message||error.event?.message||"Error loading assets.")+"\n\nPlease reload the page. / يُرجى إعادة تحميل الصفحة.";
                 }
