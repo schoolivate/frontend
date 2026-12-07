@@ -50,10 +50,16 @@
         <script>
             (async()=>{
                 const Loader=(await import("/lib/loader.js")).default;
+                const progressFn=(i,total)=>document.getElementById("page-loading-screen-progress-value").style.width=(i/total*100)+"%";
                 const loader=new Loader([
                     {
                         type:"css",
                         href:"/assets/css/main.css",
+                        sync:true
+                    },
+                    {
+                        type:"function",
+                        function:progressFn,
                         sync:true
                     },
                     {
@@ -62,18 +68,27 @@
                         sync:true
                     },
                     {
+                        type:"function",
+                        function:progressFn,
+                        sync:true
+                    },
+                    {
                         type:"script",
                         src:"/lib/navigation.js",
                         sync:true
-                    }//will need to add the rest later...
+                    },
+                    {
+                        type:"function",
+                        function:progressFn,
+                        sync:true
+                    },//will need to add the rest later...
                 ]);
                 try{
-                    await loader.load((i,total)=>document.getElementById("page-loading-screen-progress-value").style.width=(i/total*100)+"%");
+                    await loader.load();
                 }catch(error){
                     document.getElementById("page-loading-screen-error").innerText="Error Loading/خطأ في التحميل: "+error.message+"\n\nPlease reload the page. / يُرجى إعادة تحميل الصفحة.";
                     document.getElementById("page-loading-screen-progress-value").style.background="var(--danger-bg)";
                 }
-                console.log(loader);
             })();
         </script>
     </body>
