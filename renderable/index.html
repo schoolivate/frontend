@@ -68,7 +68,7 @@
                     }//will need to add the rest later...
                 ]);
                 try{
-                    await loader.load((i,total)=>document.getElementById("page-loading-screen-progress-value").style.width=(i/total*100)+"%");
+                    await loader.load((i,total)=>document.getElementById("page-loading-screen-progress-value").style.width=((i+1)/total*100)+"%");
                 }catch(error){
                     document.getElementById("page-loading-screen-error").innerText="Error Loading/خطأ في التحميل: "+error.message+"\n\nPlease reload the page. / يُرجى إعادة تحميل الصفحة.";
                     document.getElementById("page-loading-screen-progress-value").style.background="var(--danger-bg)";
