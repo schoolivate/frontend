@@ -8,7 +8,7 @@ export default class Loader{
     async load(callback=(data)=>{}){
         var i=0;
         for(const part of this.#parts){
-            await callback(await new Promise((resolve,reject)=>{
+            await callback(i,this.#parts.length,await new Promise((resolve,reject)=>{
                 if (part.type=="script") {
                     const el=document.createElement("script");
                     if (!part.src) throw new Error("No SRC present on load target.");
@@ -38,7 +38,7 @@ export default class Loader{
                         reject({part,error});
                     }
                 } else throw new Error("Unrecognized loader type '"+part.type+"'.");
-            }));
+            }),this.#parts);
             i++;
         }
     }
