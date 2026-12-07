@@ -60,8 +60,12 @@
                         type:"script",
                         src:"/lib/i18n.js",
                         sync:true
+                    },
+                    {
+                        /*intentional bug*/
                     }
                 ]);
+                await loader.load();
                 console.log(loader);
             })();
         </script>
