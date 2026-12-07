@@ -60,12 +60,15 @@
                         type:"script",
                         src:"/lib/i18n.js",
                         sync:true
-                    },
-                    {
-                        /*intentional bug*/
-                    }
+                    }//will need to add the rest later...
                 ]);
-                await loader.load();
+                try{
+                    await loader.load();
+                    //either put the progress in the callback or as a separate FunctionPart in the array.
+                }catch(error){
+                    console.log(error);
+                    //handle it here...
+                }
                 console.log(loader);
             })();
         </script>
