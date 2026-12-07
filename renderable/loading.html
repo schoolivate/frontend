@@ -168,6 +168,7 @@
                     border: 2px solid var(--border-default);
                     background: var(--surface-sunken);
                     overflow: hidden;
+                    margin-block: 4px;
                 }
                 #page-loading-screen-progress-value{
                     height:100%;
@@ -179,9 +180,10 @@
                     width: 200px;
                     padding: 7px;
                     border: 3px solid var(--danger-border);
+                    border-radius: 10px;
+                    white-space: nowrap;
                     color: var(--danger-text);
                     background: var(--danger-bg);
-                    transition: background 0.5s linear;
                 }
                 #page-loading-screen-error:hover{
                     background: var(--danger-bg-hover);
