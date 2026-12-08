@@ -162,68 +162,68 @@
                     mask-position: center;
                     animation: loader-sweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) var(--loader-wipe-duration) infinite;
                 }
-                #page-loading-screen-progress{
-                    width: 200px;
-                    height: 25px;
-                    border-radius: 12.5px;
-                    border: 2px solid var(--border-default);
-                    background: var(--surface-sunken);
-                    overflow: hidden;
-                    margin: auto;
-                    margin-block: 4px;
+            }
+            #page-loading-screen-progress{
+                width: 200px;
+                height: 25px;
+                border-radius: 12.5px;
+                border: 2px solid var(--border-default);
+                background: var(--surface-sunken);
+                overflow: hidden;
+                margin: auto;
+                margin-block: 4px;
+            }
+            #page-loading-screen-progress-value{
+                height:100%;
+                background: var(--accent-solid);
+                transition: width 0.3s linear;
+                border-radius: 12.5px;
+            }
+            #page-loading-screen-error{
+                min-width: 200px;
+                max-width: max(60vw,200px);
+                padding: 7px;
+                border: 3px solid var(--danger-border);
+                border-radius: 10px;
+                white-space: pre-wrap;
+                color: var(--danger-text);
+                background: var(--danger-bg);
+            }
+            #page-loading-screen-error:hover{
+                background: var(--danger-bg-hover);
+            }
+            #page-loading-screen-error:empty{
+                width: 0px;
+                height: 0px;
+                margin: 0px;
+                padding: 0px;
+                border-width: 0px;
+            }
+            @keyframes loader-centerWipe {
+                0% {
+                    clip-path: inset(0 50% 0 50%);
+                    opacity: 0;
+                    transform: scale(0.88);
                 }
-                #page-loading-screen-progress-value{
-                    height:100%;
-                    background: var(--accent-solid);
-                    transition: width 0.3s linear;
-                    border-radius: 12.5px;
+                100% {
+                    clip-path: inset(0 0% 0 0%);
+                    opacity: 1;
+                    transform: scale(1);
                 }
-                #page-loading-screen-error{
-                    min-width: 200px;
-                    max-width: max(60vw,200px);
-                    padding: 7px;
-                    border: 3px solid var(--danger-border);
-                    border-radius: 10px;
-                    white-space: pre-wrap;
-                    color: var(--danger-text);
-                    background: var(--danger-bg);
+            }
+            @keyframes loader-breathe {
+                0%, 100% {
+                    transform: scale(1);
+                    filter: brightness(0.95);
                 }
-                #page-loading-screen-error:hover{
-                    background: var(--danger-bg-hover);
+                50% {
+                    transform: scale(1.03);
+                    filter: brightness(1.12);
                 }
-                #page-loading-screen-error:empty{
-                    width: 0px;
-                    height: 0px;
-                    margin: 0px;
-                    padding: 0px;
-                    border-width: 0px;
-                }
-                @keyframes loader-centerWipe {
-                    0% {
-                        clip-path: inset(0 50% 0 50%);
-                        opacity: 0;
-                        transform: scale(0.88);
-                    }
-                    100% {
-                        clip-path: inset(0 0% 0 0%);
-                        opacity: 1;
-                        transform: scale(1);
-                    }
-                }
-                @keyframes loader-breathe {
-                    0%, 100% {
-                        transform: scale(1);
-                        filter: brightness(0.95);
-                    }
-                    50% {
-                        transform: scale(1.03);
-                        filter: brightness(1.12);
-                    }
-                }
-                @keyframes loader-sweep {
-                    0% { background-position: 120% 0; }
-                    55%, 100% { background-position: -50% 0; }
-                }
+            }
+            @keyframes loader-sweep {
+                0% { background-position: 120% 0; }
+                55%, 100% { background-position: -50% 0; }
             }
         </style>
     </head>

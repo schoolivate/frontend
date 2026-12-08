@@ -73,7 +73,7 @@
                 ]);
                 try{
                     await loader.load((i,total)=>document.getElementById("page-loading-screen-progress-value").style.width=((i+1)/total*100)+"%");
-                    await new Promise(r=>setTimemout(r,2000));
+                    await new Promise(r=>setTimeout(r,1000));
                     document.getElementById("root").removeAttribute("inert");
                     document.getElementById("page-loading-screen").remove();
                 }catch(error){
