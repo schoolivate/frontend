@@ -6,6 +6,7 @@ export default class Hub{
         if(typeof type !=="string") throw new TypeError("Type must be a string.");
         if(targets&&!(Array.isArray(targets)||targets=="all")) throw new TypeError("Targets must be either an array or the string \"all\".");
         if(type=="listener"&&typeof callback !=="function") throw new TypeError("Callback must be a function.");
+        if(!targets) targets="all";
         if(type=="listener"){
             if(Array.from(this.#listeners.values()).find(listener=>listener.name==name)) throw new Error(`Listener with name "${name}" already exists.`);
             const sym=Symbol(name);
