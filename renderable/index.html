@@ -74,7 +74,7 @@
                             sync:true,
                             root:hub
                         }
-                    ],c,15);
+                    ],"c",15);
                     await loader.load((i,total)=>document.getElementById("page-loading-screen-progress-value").style.width=((i+1)/total*100)+"%");
                     await new Promise(r=>setTimeout(r,1000));
                     document.getElementById("root").removeAttribute("inert");
