@@ -10,15 +10,19 @@ export default class Loader{
         for(const part of this.#parts){
             await callback(i,this.#parts.length,await new Promise((resolve,reject)=>{
                 if (part.type=="script") {
-                    const el=document.createElement("script");
                     if (!part.src) throw new Error("No SRC present on load target.");
-                    el.src=this.#prepareURL(part.src);
-                    el.type=part.subtype||"text/javascript";
-                    if(part.sync){
-                        el.onerror=event=>reject({part,event});
-                        el.onload=event=>resolve({part,event});
-                    } else resolve({part});
-                    document.body.appendChild(el);
+                    if(part.root){
+                        import(part.src).then(res=>res.default(part.root)).then(res=>resolve({part})).catch(error=>reject({part, error}));
+                    } else {
+                        const el=document.createElement("script");
+                        el.src=this.#prepareURL(part.src);
+                        el.type=part.subtype||"text/javascript";
+                        else if(part.sync){
+                            el.onerror=event=>reject({part,event});
+                            el.onload=event=>resolve({part,event});
+                        } else resolve({part});
+                        document.body.appendChild(el);
+                    }
                 } else if (part.type=="css") {
                     const el=document.createElement("link");
                     el.rel="stylesheet";

@@ -53,25 +53,28 @@
         </div>
         <script>
             (async()=>{
-                const Loader=(await import("/lib/loader.js")).default;
-                const loader=new Loader([
-                    {
-                        type:"css",
-                        href:"/assets/css/main.css",
-                        sync:true
-                    },
-                    {
-                        type:"script",
-                        src:"/lib/i18n.js",
-                        sync:true
-                    },
-                    {
-                        type:"script",
-                        src:"/lib/navigation.js",
-                        sync:true
-                    }
-                ]);
                 try{
+                    const Hub=(await import("/lib/hub.js")).default;
+                    const hub=new Hub();
+                    const Loader=(await import("/lib/loader.js")).default;
+                    const loader=new Loader([
+                        {
+                            type:"css",
+                            href:"/assets/css/main.css",
+                            sync:true
+                        },
+                        {
+                            type:"script",
+                            src:"/lib/i18n.js",
+                            sync:true
+                        },
+                        {
+                            type:"script",
+                            src:"/lib/navigation.js",
+                            sync:true,
+                            root:hub
+                        }
+                    ],c,15);
                     await loader.load((i,total)=>document.getElementById("page-loading-screen-progress-value").style.width=((i+1)/total*100)+"%");
                     await new Promise(r=>setTimeout(r,1000));
                     document.getElementById("root").removeAttribute("inert");
