@@ -80,7 +80,7 @@
                     document.getElementById("root").removeAttribute("inert");
                     document.getElementById("page-loading-screen").remove();
                 }catch(error){
-                    document.getElementById("page-loading-screen-error").innerText="Error Loading/خطأ في التحميل: "+(error.message||error.error?.message||error.event?.message||"Error loading assets.")+"\n\nPlease reload the page. / يُرجى إعادة تحميل الصفحة.";
+                    document.getElementById("page-loading-screen-error").innerText="Error Loading/خطأ في التحميل: "+(error.message||error.error?.stack||error.error?.message||error.event?.message||"Error loading assets.")+"\n\nPlease reload the page. / يُرجى إعادة تحميل الصفحة.";
                 }
             })();
         </script>
