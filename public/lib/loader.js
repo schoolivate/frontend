@@ -1,5 +1,21 @@
 export default class Loader{
     #parts;#cacheBust;#cacheBustLength;
+    #prepareURL(url){
+        url=String(url).trim();
+        if(url.startsWith("data:")) return url;
+        if(!/https?:\/\/.+/.test(url))url=window.location.origin+(url.startsWith("/")?url:"/"+url);
+        if(this.#cacheBust?.trim()){
+            const parsed=new URL(url);
+            parsed.searchParams.append(this.#cacheBust.trim(),this.#generateCacheBust(this.#cacheBustLength));
+            return parsed.toString();
+        }
+        else return url;
+    };
+    #generateCacheBust(length=30){
+        const a="abcdefghijklmnopqrstuvwxyz";
+        const charset=a+a.toUpperCase()+"0123456789";
+        return new Array(length).fill(0).map(x=>charset[Math.floor(Math.random()*charset.length)]).join("");
+    };
     constructor(parts,cacheBust,cacheBustLength){
         this.#parts=parts||[];
         this.#cacheBust=cacheBust||"c";
@@ -46,20 +62,4 @@ export default class Loader{
             i++;
         }
     }
-    #prepareURL(url){
-        url=String(url).trim();
-        if(url.startsWith("data:")) return url;
-        if(!/https?:\/\/.+/.test(url))url=window.location.origin+(url.startsWith("/")?url:"/"+url);
-        if(this.#cacheBust?.trim()){
-            const parsed=new URL(url);
-            parsed.searchParams.append(this.#cacheBust.trim(),this.#generateCacheBust(this.#cacheBustLength));
-            return parsed.toString();
-        }
-        else return url;
-    };
-    #generateCacheBust(length=30){
-        const a="abcdefghijklmnopqrstuvwxyz";
-        const charset=a+a.toUpperCase()+"0123456789";
-        return new Array(length).fill(0).map(x=>charset[Math.floor(Math.random()*charset.length)]).join("");
-    };
 }
