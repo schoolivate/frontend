@@ -33,7 +33,7 @@ export default class Loader{
                         const el=document.createElement("script");
                         el.src=this.#prepareURL(part.src);
                         el.type=part.subtype||"text/javascript";
-                        else if(part.sync){
+                        if(part.sync){
                             el.onerror=event=>reject({part,event});
                             el.onload=event=>resolve({part,event});
                         } else resolve({part});
