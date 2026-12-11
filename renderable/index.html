@@ -81,7 +81,30 @@
                     document.getElementById("root").style.display="block";
                     document.getElementById("page-loading-screen").remove();
                 }catch(error){
-                    document.getElementById("page-loading-screen-error").innerText="EN: Error Loading\nAR: خطأ في التحميل\nJP: 読み込みエラー\n\n"+(error.message||error.error?.stack||error.error?.message||error.event?.message||"EN: Error loading assets.\nAR: خطأ في تحميل الموارد.\nJP: アセットの読み込みエラー。")+"\n\nEN: Please reload the page.\nAR: يُرجى إعادة تحميل الصفحة.\nJP: ページを再読み込みしてください。";
+                    const messages = {
+                      ar: {
+                        title: "خطأ في التحميل",
+                        fallback: "خطأ في تحميل الموارد.",
+                        action: "يُرجى إعادة تحميل الصفحة.",
+                      },
+                      ja: {
+                        title: "読み込みエラー",
+                        fallback: "アセットの読み込みエラー。",
+                        action: "ページを再読み込みしてください。",
+                      },
+                      en: {
+                        title: "Error Loading",
+                        fallback: "Error loading assets.",
+                        action: "Please reload the page.",
+                      },
+                    };
+                    const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+                    const t = messages[lang] || messages.en;
+                    const detail = error.message || error.error?.stack || error.error?.message || error.event?.message;
+                    document.getElementById("page-loading-screen-error").innerText = [
+                      `${t.title} — ${t.action}`,
+                      detail || t.fallback,
+                    ].join("\n\n");
                 }
             })();
         </script>
