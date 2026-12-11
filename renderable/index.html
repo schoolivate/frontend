@@ -81,7 +81,7 @@
                     document.getElementById("root").style.display="block";
                     document.getElementById("page-loading-screen").remove();
                 }catch(error){
-                    document.getElementById("page-loading-screen-error").innerText="En: Error Loading\nAr: خطأ في التحميل\nJp: 読み込みエラー\n\n"+(error.message||error.error?.stack||error.error?.message||error.event?.message||"En: Error loading assets.\nAr: خطأ في تحميل الموارد.\nJp:アセットの読み込みエラー。")+"\n\nEn: Please reload the page.\nAr: يُرجى إعادة تحميل الصفحة.\nJp: ページを再読み込みしてください。";
+                    document.getElementById("page-loading-screen-error").innerText="En: Error Loading\nAr: خطأ في التحميل\nJp: 読み込みエラー\n\n"+(error.message||error.error?.stack||error.error?.message||error.event?.message||"En: Error loading assets.\nAr: خطأ في تحميل الموارد.\nJp: アセットの読み込みエラー。")+"\n\nEn: Please reload the page.\nAr: يُرجى إعادة تحميل الصفحة.\nJp: ページを再読み込みしてください。";
                 }
             })();
         </script>
