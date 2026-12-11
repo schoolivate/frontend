@@ -46,8 +46,8 @@
         <style>[[[LOADING_STYLES]]]</style>
     </head>
     <body>[[[LOADING_HTML]]]
-        <div id="root" inert>
-            <nav id="nav-bar"></nav>
+        <div id="root" inert style="display:none;">
+            <header id="header"></header>
 [[[CONTENT_HTML]]]
             <footer id="footer"></footer>
         </div>
@@ -78,9 +78,10 @@
                     await loader.load((i,total)=>document.getElementById("page-loading-screen-progress-value").style.width=((i+1)/total*100)+"%");
                     await new Promise(r=>setTimeout(r,1000));
                     document.getElementById("root").removeAttribute("inert");
+                    document.getElementById("root").style.display="block";
                     document.getElementById("page-loading-screen").remove();
                 }catch(error){
-                    document.getElementById("page-loading-screen-error").innerText="Error Loading/خطأ في التحميل: "+(error.message||error.error?.stack||error.error?.message||error.event?.message||"Error loading assets.")+"\n\nPlease reload the page. / يُرجى إعادة تحميل الصفحة.";
+                    document.getElementById("page-loading-screen-error").innerText="En: Error Loading\nAr: خطأ في التحميل\nJp: 読み込みエラー\n\n"+(error.message||error.error?.stack||error.error?.message||error.event?.message||"En: Error loading assets.\nAr: خطأ في تحميل الموارد.\nJp:アセットの読み込みエラー。")+"\n\nEn: Please reload the page.\nAr: يُرجى إعادة تحميل الصفحة.\nJp: ページを再読み込みしてください。";
                 }
             })();
         </script>
