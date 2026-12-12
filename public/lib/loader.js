@@ -28,7 +28,7 @@ export default class Loader{
                 if (part.type=="script") {
                     if (!part.src) throw new Error("No SRC present on load target.");
                     if(part.root){
-                        import(part.src).then(res=>res.default(part.root)).then(res=>resolve({part})).catch(error=>reject({part, error}));
+                        import(this.#prepareURL(part.src)).then(res=>res.default(part.root)).then(res=>resolve({part})).catch(error=>reject({part, error}));
                     } else {
                         const el=document.createElement("script");
                         el.src=this.#prepareURL(part.src);

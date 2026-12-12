@@ -81,6 +81,7 @@
                     document.getElementById("root").style.display="block";
                     document.getElementById("page-loading-screen").remove();
                 }catch(error){
+                    await new Promise(r=>setTimeout(r,1000));
                     const escapeHTML = str =>
                       String(str ?? "").replace(/[&<>"']/g, (ch) => ({
                         "&": "&amp;",
