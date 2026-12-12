@@ -105,11 +105,6 @@
             span{
                 vertical-align: middle;
             }
-            hr {
-                border: none;
-                border-top: 1px solid currentColor;
-                margin: 1.5rem 0;
-            }
             @keyframes rotate{
                 from{
                     transform: rotate(0deg);
@@ -195,6 +190,11 @@
                 overflow-wrap: anywhere;
                 color: var(--danger-text);
                 background: var(--danger-bg);
+            }
+            #page-loading-screen-error hr {
+                border: none;
+                border-top: 1px solid var(--danger-border);
+                margin: 1.5rem 0;
             }
             #page-loading-screen-error:hover{
                 background: var(--danger-bg-hover);
