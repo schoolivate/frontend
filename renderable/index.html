@@ -47,7 +47,17 @@
     </head>
     <body>[[[LOADING_HTML]]]
         <div id="root" inert style="display:none;">
-            <header id="header"></header>
+            <header id="header">
+                <nav>
+                    <a><img src="/assets/img/brand_logo.png" alt="Home" href="/"/></a>
+                    <div id="nav-login">
+                        <a data-i18n="text=page.header.nav.signin" href="/signin/"></a>
+                    </div>
+                    <div id="nav-account">
+                        <!---->
+                    </div>
+                </nav>
+            </header>
 [[[CONTENT_HTML]]]
             <footer id="footer"></footer>
         </div>

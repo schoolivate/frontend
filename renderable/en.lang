@@ -47,6 +47,10 @@
                 }
             ]
         }++
+    <!header
+        <!nav
+            signin=Sign In
+            
 !>page
 <!manifest
     name=Schoolivate
