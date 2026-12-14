@@ -10,6 +10,13 @@ header{
 #nav-login, #nav-account{
     display: inline-block;
 }
+#page-intermediate-loading-screen{
+    width:100%;
+    height:100%;
+}
+#x{
+    font-size:min(15vw,15vh);
+}
 /*--------------------------------Reusables--------------------------------*/
 .a-button{
     text-decoration: none;

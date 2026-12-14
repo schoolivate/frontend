@@ -1,6 +1,9 @@
 function getURL(anchor) {
     const base = window.location.origin;
     if (!(anchor instanceof HTMLAnchorElement)) return null;
+    if (anchor.hasAttribute("download")) return null;
+    const target = anchor.getAttribute("target")?.trim();
+    if (target && target.toLowerCase() !== "_self") return null;
     const rawHref = anchor.getAttribute("href")?.trim();
     if (!rawHref || rawHref.startsWith("#")) return null;
     let parsed;
@@ -18,6 +21,12 @@ function getURL(anchor) {
     }
     return parsed;
 }
+function startIntermediateLoadingScreen(){
+
+}
+function stopIntermediateLoadingScreen(){
+    
+}
 export default function initNavigation(hub){
     const emitter=hub.register("navigator","emitter",["i18n_handler"]);
     const listener=hub.register("navigator","listener",["i18n_handler"],event=>{});
@@ -32,8 +41,11 @@ export default function initNavigation(hub){
         const closestA=event.target.closest("a");
         if(!closest) return;
         const url=getURL(closestA);
+        if(!url) return;
         startIntermediateLoadingScreen();
         try{
+
+        }catch(error){
 
         }
     })
