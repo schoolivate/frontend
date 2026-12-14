@@ -37,7 +37,7 @@
                     "@type": "WebPage",
                     "@id": "https://schoolivate.vercel.app/[[[LANG]]]/[[[CURRENT_URI]]]#webpage",
                     "url": "https://schoolivate.vercel.app/[[[LANG]]]/[[[CURRENT_URI]]]",
-                    "name": "Schoolivate",
+                    "name": "Schoolivate - Home",
                     "isPartOf": {
                         "@id": "https://schoolivate.vercel.app/#website"
                     },
