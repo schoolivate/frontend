@@ -2,7 +2,7 @@ header{
     height:60px;
     width:100%;
     background: var(--surface-raised);
-    border-bottom: 4px solid var(--border-strong);
+    border-bottom: 4px solid var(--accent-border);
 }
 .header-brand-logo{
     display: inline-block;
@@ -10,6 +10,7 @@ header{
 #nav-login, #nav-account{
     display: inline-block;
 }
+/*--------------------------------Reusables--------------------------------*/
 .a-button{
     text-decoration: none;
     display:inline-block;
@@ -27,4 +28,16 @@ header{
 }
 .a-button:empty{
     display: none;
+}
+/*--------------------------------Tokens--------------------------------*/
+.desktop {
+    display: none;
+}
+@media (min-width: 768px) {
+    .mobile {
+        display: none;
+    }
+    .desktop {
+        display: block;
+    }
 }
