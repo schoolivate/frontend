@@ -117,7 +117,6 @@ export async function renderURL(url, request, langData, cookies){
         data = fillTemplate(renderables["index.html"], activeLang, url, realPath, langData, cookies);
         const { document } = parseHTML(data);
         const initParams = JSON.parse(document.getElementById("i18n-init-vars")?.innerText || "{}")?.[langUsed] || {};
-        console.log(getLangFilePath(dirPrefix, code, langData));
         const makeI18N = (dirPrefix) =>
             new I18N(document, {
                 getSupport: (code) =>
