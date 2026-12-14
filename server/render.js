@@ -117,7 +117,7 @@ export async function renderURL(url, request, langData, cookies){
         const { document } = parseHTML(data);
         const initParams = JSON.parse(document.getElementById("i18n-init-vars")?.innerText || "{}")?.[langUsed] || {};
         const makeI18N = (dirPrefix) => {
-            console.log(getLangFilePath(dirPrefix, code, langData));
+            console.log(getLangFilePath(dirPrefix, "en", langData));
             return new I18N(document, {
                 getSupport: (code) =>
                     Boolean(langData.languages.find((lang) => lang.code === code || `${lang.code}-${lang.region}` === code)),
