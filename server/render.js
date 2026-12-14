@@ -69,12 +69,6 @@ function cleanParams(url) {
     }
     return cloned;
 }
-function getLangFilePath(dirPrefix, code, langData) {
-    const entry = langData.languages.find(
-        (lang) => lang.code === code || `${lang.code}-${lang.region}` === code
-    );
-    return `${dirPrefix}${entry.lang_file}`;
-}
 export async function renderURL(url, request, langData, cookies){
     var realPath=url.pathname.replace(/^\/\w+/,"");
     realPath=(realPath.startsWith("/")?realPath:"/"+realPath)||"/";
@@ -112,40 +106,21 @@ export async function renderURL(url, request, langData, cookies){
     const template=isText?renderables[filepath]:null;
     var data = isText?fillTemplate(template,langData.languages.find(lang=>lang.code==langUsed||lang.code+"-"+lang.region==langUsed),url,realPath,langData,cookies):null;
     if(!hasFileExtension){
-        const activeLang = langData.languages.find(lang=>lang.code === langUsed || `${lang.code}-${lang.region}` === langUsed);
-        data = fillTemplate(renderables["index.html"], activeLang, url, realPath, langData, cookies);
-        const { document } = parseHTML(data);
-        const initParams = JSON.parse(document.getElementById("i18n-init-vars")?.innerText || "{}")?.[langUsed] || {};
-        const makeI18N = (dirPrefix) => {
-            console.log(getLangFilePath(dirPrefix, "en", langData));
-            return new I18N(document, {
-                getSupport: (code) =>
-                    Boolean(langData.languages.find((lang) => lang.code === code || `${lang.code}-${lang.region}` === code)),
-                getData: (code) =>
-                    fillTemplate(
-                        renderables[getLangFilePath(dirPrefix, code, langData)],
-                        activeLang,
-                        url,
-                        realPath,
-                        langData,
-                        cookies
-                    ),
-                init_params: initParams,
-            })};
-        if (realPath !== "/") {
-            const homeI18N = makeI18N("");
-            const homeLang = await homeI18N.getLanguageAsync(langUsed);
-            homeLang.use();
-        }
-        const pageI18N = makeI18N(realPath.replace(/^\//, ""));
-        const pageLang = await pageI18N.getLanguageAsync(langUsed);
-        pageLang.use();
+        data=fillTemplate(renderables["index.html"],langData.languages.find(lang=>lang.code==langUsed||lang.code+"-"+lang.region==langUsed),url,realPath,langData,cookies);
+        const {document} = parseHTML(data);
+        const i18n = new I18N(document,{
+            getSupport:code=>Boolean(langData.languages.find(lang=>lang.code==code||lang.code+"-"+lang.region==code)),
+            getData:code=> fillTemplate(renderables[realPath.replace(/^\//,"")+langData.languages.find(lang=>lang.code==code||lang.code+"-"+lang.region==code).lang_file],langData.languages.find(lang=>lang.code==langUsed||lang.code+"-"+lang.region==langUsed),url,realPath,langData,cookies),
+            init_params:JSON.parse(document.getElementById("i18n-init-vars")?.innerText||"{}")?.[langUsed]||{}
+        });
+        const l = await i18n.getLanguageAsync(langUsed);
+        l.use();
         return new Response(document.toString(), {
             status: 200,
             headers: {
-                "Content-Type": "text/html; charset=utf-8",
-                "Cache-Control": "public, max-age=0, must-revalidate",
-            },
+                'Content-Type': 'text/html; charset=utf-8',
+                'Cache-Control': 'public, max-age=0, must-revalidate'
+            }
         });
     } else if (isText) {
         const genericI18n = new I18N(null,{
