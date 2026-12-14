@@ -2,8 +2,8 @@
 <html>
     <head>
         <title>LOADING TEMPLATE & COLOR TOKENS</title>
-        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" id="light-theme-color"/>
-        <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" id="dark-theme-color"/>
+        <meta name="theme-color" content="#f7faff" media="(prefers-color-scheme: light)" id="light-theme-color"/>
+        <meta name="theme-color" content="#06090f" media="(prefers-color-scheme: dark)" id="dark-theme-color"/>
         <style id="loading-styles">
             *{
                 margin:0px;
@@ -19,7 +19,7 @@
             html.theme-dark {
               color-scheme: dark;
             }
-            :root {    
+            :root {
                 --loader-logo-url: url("/assets/loading_logo.png");
                 --loader-wipe-duration: 0.9s;
                 --font-en: 'IBM Plex Sans';
@@ -27,55 +27,60 @@
                 --font-ja: 'IBM Plex Sans JP';
                 font-family: var(--font-en), sans-serif;
                 line-height: 1.5;
+
                 /* 1. Surfaces */
-                --surface-canvas: light-dark(#ffffff, #0b0d10);
-                --surface-base: light-dark(#f8fafc, #13171d);
-                --surface-raised: light-dark(#ffffff, #1a1f27);
-                --surface-sunken: light-dark(#f1f5f9, #0e1116);
-                --surface-hover: light-dark(#e2e8f0, #232a36);
-                --surface-active: light-dark(#cbd5e1, #2c3545);
+                --surface-canvas: light-dark(#ffffff, #06090f);
+                --surface-base: light-dark(#f7faff, #0c121d);
+                --surface-raised: light-dark(#ffffff, #121b2b);
+                --surface-sunken: light-dark(#eef4fb, #080d16);
+                --surface-hover: light-dark(#e0ecfa, #19263c);
+                --surface-active: light-dark(#cbe0f8, #21324f);
+
                 /* 2. Text & Foreground */
-                --text-primary: light-dark(#0f172a, #f1f5f9);
-                --text-secondary: light-dark(#475569, #94a3b8);
-                --text-muted: light-dark(#64748b, #64748b);
-                --text-disabled: light-dark(#94a3b8, #475569);
+                --text-primary: light-dark(#09152b, #f0f6ff);
+                --text-secondary: light-dark(#3b5275, #9cb0cc);
+                --text-muted: light-dark(#5c7396, #697f9e);
+                --text-disabled: light-dark(#9ab0cc, #445670);
                 --text-on-solid: #ffffff;
+
                 /* 3. Borders & Focus */
-                --border-subtle: light-dark(#e2e8f0, #1e2530);
-                --border-default: light-dark(#cbd5e1, #2d3748);
-                --border-strong: light-dark(#94a3b8, #475569);
-                --border-focus: light-dark(#2563eb, #60a5fa);
+                --border-subtle: light-dark(#dce8f7, #172336);
+                --border-default: light-dark(#c2d7f2, #253652);
+                --border-strong: light-dark(#89abd4, #3d547a);
+                --border-focus: light-dark(#0284c7, #38bdf8);
+
                 /* 4. Accent */
-                --accent-solid: light-dark(#2563eb, #3b82f6);
-                --accent-solid-hover: light-dark(#1d4ed8, #60a5fa);
-                --accent-solid-active: light-dark(#1e40af, #93c5fd);
+                --accent-solid: light-dark(#005bb5, #0ea5e9);
+                --accent-solid-hover: light-dark(#00468c, #38bdf8);
+                --accent-solid-active: light-dark(#003366, #7dd3fc);
                 --accent-on-solid: #ffffff;
-                
-                --accent-subtle: light-dark(#eff6ff, rgba(59, 130, 246, 0.14));
-                --accent-subtle-hover: light-dark(#dbeafe, rgba(59, 130, 246, 0.22));
-                --accent-subtle-active: light-dark(#bfdbfe, rgba(59, 130, 246, 0.30));
-                --accent-text: light-dark(#1d4ed8, #93c5fd);
-                --accent-border: light-dark(#93c5fd, rgba(96, 165, 250, 0.40));
+
+                --accent-subtle: light-dark(#e6f4ff, rgba(14, 165, 233, 0.15));
+                --accent-subtle-hover: light-dark(#cce9ff, rgba(14, 165, 233, 0.24));
+                --accent-subtle-active: light-dark(#b0ddff, rgba(14, 165, 233, 0.33));
+                --accent-text: light-dark(#004a94, #38bdf8);
+                --accent-border: light-dark(#7cc4fa, rgba(56, 189, 248, 0.42));
+
                 /* 5. Status */
-                --success-bg: light-dark(#ecfdf5, rgba(16, 185, 129, 0.14));
-                --success-bg-hover: light-dark(#d1fae5, rgba(16, 185, 129, 0.22));
-                --success-text: light-dark(#047857, #34d399);
-                --success-border: light-dark(#a7f3d0, rgba(16, 185, 129, 0.35));
-                
-                --warning-bg: light-dark(#fffbeb, rgba(245, 158, 11, 0.14));
-                --warning-bg-hover: light-dark(#fef3c7, rgba(245, 158, 11, 0.22));
-                --warning-text: light-dark(#b45309, #fbbf24);
-                --warning-border: light-dark(#fde68a, rgba(245, 158, 11, 0.35));
-                
-                --danger-bg: light-dark(#fef2f2, rgba(239, 68, 68, 0.14));
-                --danger-bg-hover: light-dark(#fee2e2, rgba(239, 68, 68, 0.22));
-                --danger-text: light-dark(#b91c1c, #f87171);
-                --danger-border: light-dark(#fecaca, rgba(239, 68, 68, 0.35));
-                
-                --info-bg: light-dark(#f0f9ff, rgba(14, 165, 233, 0.14));
-                --info-bg-hover: light-dark(#e0f2fe, rgba(14, 165, 233, 0.22));
-                --info-text: light-dark(#0369a1, #38bdf8);
-                --info-border: light-dark(#bae6fd, rgba(14, 165, 233, 0.35));
+                --success-bg: light-dark(#ecfdf3, rgba(34, 197, 94, 0.15));
+                --success-bg-hover: light-dark(#d1fae0, rgba(34, 197, 94, 0.24));
+                --success-text: light-dark(#15803d, #4ade80);
+                --success-border: light-dark(#86efac, rgba(74, 222, 128, 0.38));
+
+                --warning-bg: light-dark(#fffbeb, rgba(250, 204, 21, 0.15));
+                --warning-bg-hover: light-dark(#fef3c7, rgba(250, 204, 21, 0.24));
+                --warning-text: light-dark(#b45309, #facc15);
+                --warning-border: light-dark(#fcd34d, rgba(250, 204, 21, 0.40));
+
+                --danger-bg: light-dark(#fef2f2, rgba(244, 63, 94, 0.15));
+                --danger-bg-hover: light-dark(#fee2e2, rgba(244, 63, 94, 0.24));
+                --danger-text: light-dark(#be123c, #fb7185);
+                --danger-border: light-dark(#fecdd3, rgba(251, 113, 133, 0.38));
+
+                --info-bg: light-dark(#e0f7ff, rgba(6, 182, 212, 0.15));
+                --info-bg-hover: light-dark(#baeefd, rgba(6, 182, 212, 0.24));
+                --info-text: light-dark(#0369a1, #22d3ee);
+                --info-border: light-dark(#7dd3fc, rgba(34, 211, 238, 0.38));
             }
             body {
                 background-color: var(--surface-canvas);
