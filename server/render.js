@@ -9,7 +9,6 @@ const [loadingSTYLES, loadingHTML] = [loadingDocument.querySelector("#loading-st
 const light_theme_color=loadingDocument.querySelector("#light-theme-color").getAttribute("content");
 const dark_theme_color=loadingDocument.querySelector("#dark-theme-color").getAttribute("content");
 function fillTemplate(template,lang,url,realPath,langData,cookies){
-    console.log(template);
     return template
         .replaceAll("[[[LOADING_STYLES]]]",loadingSTYLES)
         .replaceAll("[[[LOADING_HTML]]]",loadingHTML)
@@ -117,8 +116,9 @@ export async function renderURL(url, request, langData, cookies){
         data = fillTemplate(renderables["index.html"], activeLang, url, realPath, langData, cookies);
         const { document } = parseHTML(data);
         const initParams = JSON.parse(document.getElementById("i18n-init-vars")?.innerText || "{}")?.[langUsed] || {};
-        const makeI18N = (dirPrefix) =>
-            new I18N(document, {
+        const makeI18N = (dirPrefix) => {
+            console.log(getLangFilePath(dirPrefix, code, langData));
+            return new I18N(document, {
                 getSupport: (code) =>
                     Boolean(langData.languages.find((lang) => lang.code === code || `${lang.code}-${lang.region}` === code)),
                 getData: (code) =>
@@ -131,7 +131,7 @@ export async function renderURL(url, request, langData, cookies){
                         cookies
                     ),
                 init_params: initParams,
-            });
+            })};
         if (realPath !== "/") {
             const homeI18N = makeI18N("home/");
             const homeLang = await homeI18N.getLanguageAsync(langUsed);
