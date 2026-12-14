@@ -9,6 +9,7 @@ const [loadingSTYLES, loadingHTML] = [loadingDocument.querySelector("#loading-st
 const light_theme_color=loadingDocument.querySelector("#light-theme-color").getAttribute("content");
 const dark_theme_color=loadingDocument.querySelector("#dark-theme-color").getAttribute("content");
 function fillTemplate(template,lang,url,realPath,langData,cookies){
+    console.log(template);
     return template
         .replaceAll("[[[LOADING_STYLES]]]",loadingSTYLES)
         .replaceAll("[[[LOADING_HTML]]]",loadingHTML)
