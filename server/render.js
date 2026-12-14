@@ -133,7 +133,7 @@ export async function renderURL(url, request, langData, cookies){
                 init_params: initParams,
             })};
         if (realPath !== "/") {
-            const homeI18N = makeI18N("home/");
+            const homeI18N = makeI18N("");
             const homeLang = await homeI18N.getLanguageAsync(langUsed);
             homeLang.use();
         }
