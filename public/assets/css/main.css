@@ -7,6 +7,9 @@ header{
 .header-brand-logo{
     display: inline-block;
 }
+#nav-login, #nav-account{
+    display: inline-block;
+}
 .a-button{
     text-decoration: none;
     display:inline-block;
