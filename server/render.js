@@ -112,9 +112,9 @@ export async function renderURL(url, request, langData, cookies){
     const template=isText?renderables[filepath]:null;
     var data = isText?fillTemplate(template,langData.languages.find(lang=>lang.code==langUsed||lang.code+"-"+lang.region==langUsed),url,realPath,langData,cookies):null;
     if(!hasFileExtension){
+        const activeLang = langData.languages.find(lang=>lang.code === langUsed || `${lang.code}-${lang.region}` === langUsed);
         data = fillTemplate(renderables["index.html"], activeLang, url, realPath, langData, cookies);
         const { document } = parseHTML(data);
-        const activeLang = langData.languages.find(lang=>lang.code === langUsed || `${lang.code}-${lang.region}` === langUsed);
         const initParams = JSON.parse(document.getElementById("i18n-init-vars")?.innerText || "{}")?.[langUsed] || {};
         const makeI18N = (dirPrefix) =>
             new I18N(document, {
