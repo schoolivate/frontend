@@ -4,3 +4,24 @@ header{
     background: var(--surface-raised);
     border-bottom: 4px solid var(--border-strong);
 }
+.header-brand-logo{
+    display: inline-block;
+}
+.a-button{
+    text-decoration: none;
+    display:inline-block;
+    padding:7px;
+    border-radius: 5px;
+    border:3px solid var(--border-default);
+    background: var(--accent-solid);
+    color: var(--accent-on-solid);
+}
+.a-button:hover{
+    background: var(--accent-solid-hover);
+}
+.a-button:active{
+    background: var(--accent-solid-active);
+}
+.a-button:empty{
+    display: none;
+}
