@@ -38,6 +38,6 @@ header{
         display: none;
     }
     .desktop {
-        display: block;
+        display: unset;
     }
 }
