@@ -52,6 +52,33 @@ header{
 .a-button:empty{
     display: none;
 }
+.screen-error{
+    min-width: 200px;
+    width:fit-content;
+    max-width: max(60vw,60vh,300px);
+    padding: 7px;
+    border: 3px solid var(--danger-border);
+    border-radius: 10px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--danger-text);
+    background: var(--danger-bg);
+}
+.screen-error hr {
+    border: none;
+    border-top: 1px solid var(--danger-border);
+    margin: 1.5rem 0;
+}
+.screen-error:hover{
+    background: var(--danger-bg-hover);
+}
+.screen-error:empty{
+    width: 0px;
+    height: 0px;
+    margin: 0px;
+    padding: 0px;
+    border-width: 0px;
+}
 /*--------------------------------Tokens--------------------------------*/
 .desktop {
     display: none;
