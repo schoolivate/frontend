@@ -27,8 +27,8 @@ header{
     translate:-50% -50%;
 }
 #page-intermediate-loading-screen-content-wrapper .loading-spinner{
-    font-size:min(15vw,15vh);
-    border-width:min(1vw,1vh);
+    font-size:min(12vw,12vh);
+    border-width:min(1.5vw,1.5vh);
     display: block;
     margin:auto;
 }
