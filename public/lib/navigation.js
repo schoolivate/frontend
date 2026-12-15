@@ -30,6 +30,9 @@ function stopIntermediateLoadingScreen(){
     ils.style.display="none";
     document.getElementById("root").inert=false;
 }
+const state={
+    isBusy:false
+}
 export default function initNavigation(hub){
     const emitter=hub.register("navigator","emitter",["i18n_handler"]);
     const listener=hub.register("navigator","listener",["i18n_handler"],event=>{});
@@ -45,6 +48,9 @@ export default function initNavigation(hub){
         if(!closest) return;
         const url=getURL(closestA);
         if(!url) return;
+        if (state.isBusy) return;
+        state.isBusy=true;
+        event.preventDefault();
         startIntermediateLoadingScreen();
         try{
             const response=await fetch(url);
@@ -56,6 +62,7 @@ export default function initNavigation(hub){
             const adoptedMain = document.adoptNode(incomingMain);
             document.getElementById("main").replaceWith(adoptedMain);
             stopIntermediateLoadingScreen();
+            state.isBusy=false;
         }catch(error){
             const escapeHTML = str =>
                 String(str ?? "").replace(/[&<>"']/g, (ch) => ({
