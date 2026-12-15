@@ -19,6 +19,7 @@ header{
 }
 #page-intermediate-loading-screen-content-wrapper{
     padding:10px;
+    width:fit-content;
     background: var(--surface-raised);
     border-radius: 15px;
     border:3px solid var(--border-strong);
