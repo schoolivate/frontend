@@ -1,3 +1,6 @@
+const state={
+    isBusy:false
+}
 function getURL(anchor) {
     const base = window.location.origin;
     if (!(anchor instanceof HTMLAnchorElement)) return null;
@@ -30,8 +33,18 @@ function stopIntermediateLoadingScreen(){
     ils.style.display="none";
     document.getElementById("root").inert=false;
 }
-const state={
-    isBusy:false
+function activateScripts(container) {
+    const scripts = container.querySelectorAll("script");
+    for (const oldScript of scripts) {
+        const freshScript = document.createElement("script");
+        for (const { name, value } of oldScript.attributes) {
+            freshScript.setAttribute(name, value);
+        }
+        if (!oldScript.src) {
+            freshScript.textContent = oldScript.textContent;
+        }
+        oldScript.replaceWith(freshScript);
+    }
 }
 export default function initNavigation(hub){
     const emitter=hub.register("navigator","emitter",["i18n_handler"]);
@@ -61,6 +74,7 @@ export default function initNavigation(hub){
             const incomingMain = parsedDoc.getElementById("main");
             const adoptedMain = document.adoptNode(incomingMain);
             document.getElementById("main").replaceWith(adoptedMain);
+            activateScripts(document.getElementById("main"));
             stopIntermediateLoadingScreen();
             state.isBusy=false;
         }catch(error){
