@@ -30,6 +30,7 @@ header{
     font-size:min(15vw,15vh);
     border-width:min(1vw,1vh);
     display: block;
+    margin:auto;
 }
 /*--------------------------------Reusables--------------------------------*/
 .a-button{
