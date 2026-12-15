@@ -65,30 +65,30 @@ export default function initNavigation(hub){
                     '"': "&quot;",
                     "'": "&#39;",
                 }[ch]));
-                const messages = {
-                    ar: {
-                        title: "خطأ في التحميل",
-                        fallback: "خطأ في تحميل الموارد.",
-                        action: "يُرجى إعادة تحميل الصفحة.",
-                    },
-                    ja: {
-                        title: "読み込みエラー",
-                        fallback: "アセットの読み込みエラー。",
-                        action: "ページを再読み込みしてください。",
-                    },
-                    en: {
-                        title: "Error Loading",
-                        fallback: "Error loading assets.",
-                        action: "Please reload the page.",
-                    }
-                };
-                const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
-                const t = messages[lang] || messages.en;
-                const detail = error.message || error.error?.stack || error.error?.message || error.event?.message;
-                ils.querySelector(".screen-error").innerHTML = [
-                    `${t.title} — ${t.action}`,
-                    escapeHTML(detail) || t.fallback
-                ].join("\n<hr>");
+            const messages = {
+                ar: {
+                    title: "خطأ في التحميل",
+                    fallback: "خطأ في تحميل الموارد.",
+                    action: "يُرجى إعادة تحميل الصفحة.",
+                },
+                ja: {
+                    title: "読み込みエラー",
+                    fallback: "アセットの読み込みエラー。",
+                    action: "ページを再読み込みしてください。",
+                },
+                en: {
+                    title: "Error Loading",
+                    fallback: "Error loading assets.",
+                    action: "Please reload the page.",
+                }
+            };
+            const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+            const t = messages[lang] || messages.en;
+            const detail = error.message || error.error?.stack || error.error?.message || error.event?.message;
+            ils.querySelector(".screen-error").innerHTML = [
+                `${t.title} — ${t.action}`,
+                escapeHTML(detail) || t.fallback
+            ].join("\n<hr>");
         }   
     })
 }
