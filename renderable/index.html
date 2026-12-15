@@ -49,6 +49,7 @@
         <div id="page-intermediate-loading-screen" style="display:none;">
             <div id="page-intermediate-loading-screen-content-wrapper">
                 <span class="loading-spinner" aria-hidden="true"></span><span data-i18n="text=loading.intermediate"></span>
+                <div class="screen-error"></div>
             </div>
         </div>
         <div id="root" inert style="display:none;">
@@ -63,7 +64,7 @@
                     </div>
                 </nav>
             </header>
-            <main>
+            <main id="main">
 [[[CONTENT_HTML]]]
             </main>
             <footer id="footer"></footer>
@@ -94,7 +95,7 @@
                     ],"c",15);
                     await loader.load((i,total)=>document.getElementById("page-loading-screen-progress-value").style.width=((i+1)/total*100)+"%");
                     await new Promise(r=>setTimeout(r,1000));
-                    document.getElementById("root").removeAttribute("inert");
+                    document.getElementById("root").inert=false;
                     document.getElementById("root").style.display="block";
                     document.getElementById("page-loading-screen").remove();
                 }catch(error){
