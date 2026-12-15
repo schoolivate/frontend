@@ -101,29 +101,29 @@
                 }catch(error){
                     await new Promise(r=>setTimeout(r,1000));
                     const escapeHTML = str =>
-                      String(str ?? "").replace(/[&<>"']/g, (ch) => ({
-                        "&": "&amp;",
-                        "<": "&lt;",
-                        ">": "&gt;",
-                        '"': "&quot;",
-                        "'": "&#39;",
-                      }[ch]));
+                        String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+                            "&": "&amp;",
+                            "<": "&lt;",
+                            ">": "&gt;",
+                            '"': "&quot;",
+                            "'": "&#39;",
+                        }[ch]));
                     const messages = {
-                      ar: {
-                        title: "خطأ في التحميل",
-                        fallback: "خطأ في تحميل الموارد.",
-                        action: "يُرجى إعادة تحميل الصفحة.",
-                      },
-                      ja: {
-                        title: "読み込みエラー",
-                        fallback: "アセットの読み込みエラー。",
-                        action: "ページを再読み込みしてください。",
-                      },
-                      en: {
-                        title: "Error Loading",
-                        fallback: "Error loading assets.",
-                        action: "Please reload the page.",
-                      },
+                        ar: {
+                            title: "خطأ في التحميل",
+                            fallback: "خطأ في تحميل الموارد.",
+                            action: "يُرجى إعادة تحميل الصفحة.",
+                        },
+                        ja: {
+                            title: "読み込みエラー",
+                            fallback: "アセットの読み込みエラー。",
+                            action: "ページを再読み込みしてください。",
+                        },
+                        en: {
+                            title: "Error Loading",
+                            fallback: "Error loading assets.",
+                            action: "Please reload the page.",
+                        }
                     };
                     const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
                     const t = messages[lang] || messages.en;
