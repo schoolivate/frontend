@@ -58,7 +58,7 @@ export default function initNavigation(hub){
             !event.target
         ) return;
         const closestA=event.target.closest("a");
-        if(!closest) return;
+        if(!closestA) return;
         const url=getURL(closestA);
         if(!url) return;
         if (state.isBusy) return;
