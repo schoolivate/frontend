@@ -74,6 +74,12 @@ export default function initNavigation(hub){
             const incomingMain = parsedDoc.getElementById("main");
             const adoptedMain = document.adoptNode(incomingMain);
             document.getElementById("main").replaceWith(adoptedMain);
+            await hub.emit(emitter,{
+                type:"navigation",
+                data:{
+                    url
+                }
+            });
             activateScripts(document.getElementById("main"));
             stopIntermediateLoadingScreen();
             state.isBusy=false;
