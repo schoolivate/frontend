@@ -82,7 +82,7 @@ function showError(error){
 }
 export default function initNavigation(hub){
     const emitter=hub.register("navigator","emitter",["i18n_handler"]);
-    const listener=hub.register("navigator","listener",["i18n_handler"],event=>{
+    const listener=hub.register("navigator","listener",["i18n_handler"],async event=>{
         if (event.src=="i18n_handler") {
             const payload=event.payload;
             if (payload.type=="language_switch") {
