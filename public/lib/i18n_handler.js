@@ -33,7 +33,7 @@ export default async function initI18n(hub){
                 }
                 const currentI18n=state.machines[key];
                 const targetLang=payload.data.url.pathname.split("/").filter(Boolean)[0];
-                const language=await currentI18n.getLanguageAsync(langConfig.languages.find(lang=>lang.prefix==targetLang).code||langConfig.default);
+                const language=await currentI18n.getLanguageAsync(langConfig.languages.find(lang=>lang.path_prefix==targetLang).code||langConfig.default);
                 language.use();
             }
         } 
