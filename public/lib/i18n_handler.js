@@ -1,0 +1,41 @@
+const state={
+    currentLang:"en",
+    machines:{}
+};
+const variables={
+    //...
+};
+const formatters={
+    //...
+};
+export default async function initI18n(hub){
+    const langConfig=await(await fetch("/lang.config.json")).json();
+    const emitter=hub.register("i18n_handler","emitter",["navigator"]);
+    const listener=hub.register("i18n_handler","listener",["navigator"],async event=>{
+        if (event.src=="navigator") {
+            const payload=event.payload;
+            if (payload.type=="navigation") {
+                const getLangFile=(url,lang)=>{
+                    const urlParts=url.pathname.split("/").filter(Boolean);
+                    const path=urlParts[urlParts.length-1].includes(".")?urlParts.slice(0,urlParts.length-1).join("/"):urlParts.join("/");
+                    const finalURL=new URL(payload.data.pathname);
+                    finalURL.pathname=(path?"/"+path:"")+"/"+lang.langFile;
+                    return finalURL;
+                };
+                const key=payload.data.url.pathname.split("/").filter(Boolean).join("/");
+                if (!state.machines[key]) {
+                    const i18n=new I18N({
+                        getSupport:code=>langConfig.languages.findIndex(lang=>lang.code==code||(lang.code==code.split("-")[0]&&lang.region==code.split("-")[1]))!=-1,
+                        getData:async code=>await(await fetch(getLangFile(payload.data.url,langConfig.languages.find(lang=>lang.code==code||(lang.code==code.split("-")[0]&&lang.region==code.split("-")[1])).lang_file))).text(),
+                        variables,
+                        formatters
+                    });
+                }
+                const currentI18n=state.machines[key];
+                const language=await currentI18n.getLanguageAsync(state.currentLang);
+                language.use();
+            } 
+        } 
+    });
+    
+}
