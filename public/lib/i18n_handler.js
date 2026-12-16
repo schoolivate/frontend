@@ -51,7 +51,7 @@ export default async function initI18n(hub){
                     });
                     state.machines[key]=i18n;
                 }
-                currentLang=payload.data.lang;
+                state.currentLang=payload.data.lang;
                 const currentI18n=state.machines[key];
                 const language=await currentI18n.getLanguageAsync(state.currentLang);
                 language.use();
