@@ -48,6 +48,7 @@
             ]
         }++
     <!header
+        home.alt=Home
         <!nav
             signin=
             
