@@ -10,7 +10,7 @@
         {
             "code":"ja",
             "region":"JP",
-            "path_prefix":"jp",
+            "path_prefix":"ja",
             "lang_file":"jp.lang",
             "rtl":false
         },
