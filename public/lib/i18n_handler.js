@@ -53,7 +53,7 @@ export default async function initI18n(hub){
                 }
                 state.currentLang=payload.data.lang;
                 const newURL=new URL(window.location.href);
-                newURL.pathname="/"+langConfig.languages.find(lang=>lang.code==payload.data.lang||(lang.code==payload.data.lang.split("-")[0]&&lang.region==payload.data.lang.split("-")[1])).path_prefix+"/"+newURL.pathname.split("/").filter(Boolean).slice(1).join("/");
+                newURL.pathname="/"+langConfig.languages.find(lang=>lang.code==payload.data.lang).path_prefix+"/"+newURL.pathname.split("/").filter(Boolean).slice(1).join("/");
                 await hub.emit(emitter,{
                     type:"language_switch",
                     data:{
@@ -63,6 +63,7 @@ export default async function initI18n(hub){
                 const currentI18n=state.machines[key];
                 const language=await currentI18n.getLanguageAsync(state.currentLang);
                 language.use();
+                document.documentElement.dir=langConfig.languages.find(lang=>lang.code==state.currentLang).rtl?"rtl":"ltr";
             } 
         } 
     });
