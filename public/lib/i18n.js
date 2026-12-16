@@ -462,8 +462,7 @@ class I18N{
         return this.#resolveLabel(label,this.#currentLanguage.getRule(label));
     }
     updateAllElements(){
-        if(!this.document) return;
-        Array.from(this.document.querySelectorAll("[data-i18n]")).forEach(el=>{
+        Array.from(document.querySelectorAll("[data-i18n]")).forEach(el=>{
             console.log(el);
             (el.getAttribute("data-i18n")||"").split("|").filter(Boolean).forEach(stmt=>{
                 const parts=stmt.split("=");
@@ -531,7 +530,7 @@ class I18N{
         this.#variables[name]=String(value);
     }
     createText(stmts){
-        const el=this.document.createElement("span");
+        const el=document.createElement("span");
         el.setAttribute("data-i18n",stmts);
         (el.getAttribute("data-i18n")||"").split("|").filter(Boolean).forEach(stmt=>{
             const parts=stmt.split("=");
