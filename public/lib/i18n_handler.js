@@ -10,7 +10,7 @@ const formatters={
 };
 export default async function initI18n(hub){
     const langConfig=await(await fetch("/lang.config.json")).json();
-    const currentLang=payload.data.url.pathname.split("/").filter(Boolean)[0];
+    const currentLang=(new URL(window.location.href)).pathname.split("/").filter(Boolean)[0];
     console.log(currentLang);
     state.currentLang=langConfig.languages.find(lang=>lang.path_prefix==currentLang).code||langConfig.default;
     const emitter=hub.register("i18n_handler","emitter",["navigator"]);
