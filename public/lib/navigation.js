@@ -46,9 +46,66 @@ function activateScripts(container) {
         oldScript.replaceWith(freshScript);
     }
 }
+function showError(error){
+    const escapeHTML = str =>
+        String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+        }[ch]));
+    const messages = {
+        ar: {
+            title: "خطأ في التحميل",
+            fallback: "خطأ في تحميل الموارد.",
+            action: "يُرجى إعادة تحميل الصفحة.",
+        },
+        ja: {
+            title: "読み込みエラー",
+            fallback: "アセットの読み込みエラー。",
+            action: "ページを再読み込みしてください。",
+        },
+        en: {
+            title: "Error Loading",
+            fallback: "Error loading assets.",
+            action: "Please reload the page.",
+        }
+    };
+    const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+    const t = messages[lang] || messages.en;
+    const detail = error.message || error.error?.stack || error.error?.message || error.event?.message;
+    ils.querySelector(".screen-error").innerHTML = [
+        `${t.title} — ${t.action}`,
+        escapeHTML(detail) || t.fallback
+    ].join("\n<hr>");
+}
 export default function initNavigation(hub){
     const emitter=hub.register("navigator","emitter",["i18n_handler"]);
-    const listener=hub.register("navigator","listener",["i18n_handler"],event=>{});
+    const listener=hub.register("navigator","listener",["i18n_handler"],event=>{
+        if (event.src=="i18n_handler") {
+            const payload=event.payload;
+            if (payload.type=="language_switch") {
+                if (state.isBusy) return;
+                state.isBusy=true;
+                startIntermediateLoadingScreen();
+                try{
+                    const response=await fetch(payload.data.url);
+                    if (!response.ok) throw new Error(`Failed to navigate to ${payload.data.url.pathname}: Status Code ${response.status}`);
+                    const text=await response.text();
+                    const parser = new DOMParser();
+                    const parsedDoc = parser.parseFromString(text, "text/html");
+                    const incomingHeader = parsedDoc.getElementById("header");
+                    const adoptedHeader = document.adoptNode(incomingHeader);
+                    document.getElementById("header").replaceWith(adoptedHeader);
+                    stopIntermediateLoadingScreen();
+                    state.isBusy=false;
+                }catch(error){
+                    showError(error);
+                }   
+            } 
+        } 
+    });
     document.addEventListener("click",async event=>{
         if(
             event.button !== 0||
@@ -84,38 +141,7 @@ export default function initNavigation(hub){
             stopIntermediateLoadingScreen();
             state.isBusy=false;
         }catch(error){
-            const escapeHTML = str =>
-                String(str ?? "").replace(/[&<>"']/g, (ch) => ({
-                    "&": "&amp;",
-                    "<": "&lt;",
-                    ">": "&gt;",
-                    '"': "&quot;",
-                    "'": "&#39;",
-                }[ch]));
-            const messages = {
-                ar: {
-                    title: "خطأ في التحميل",
-                    fallback: "خطأ في تحميل الموارد.",
-                    action: "يُرجى إعادة تحميل الصفحة.",
-                },
-                ja: {
-                    title: "読み込みエラー",
-                    fallback: "アセットの読み込みエラー。",
-                    action: "ページを再読み込みしてください。",
-                },
-                en: {
-                    title: "Error Loading",
-                    fallback: "Error loading assets.",
-                    action: "Please reload the page.",
-                }
-            };
-            const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
-            const t = messages[lang] || messages.en;
-            const detail = error.message || error.error?.stack || error.error?.message || error.event?.message;
-            ils.querySelector(".screen-error").innerHTML = [
-                `${t.title} — ${t.action}`,
-                escapeHTML(detail) || t.fallback
-            ].join("\n<hr>");
+            showError(error);
         }   
     })
 }
