@@ -8,7 +8,7 @@
             "rtl":false
         },
         {
-            "code":"jp",
+            "code":"ja",
             "region":"JP",
             "path_prefix":"jp",
             "lang_file":"jp.lang",
