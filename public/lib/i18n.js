@@ -463,7 +463,6 @@ class I18N{
     }
     updateAllElements(){
         Array.from(document.querySelectorAll("[data-i18n]")).forEach(el=>{
-            console.log(el);
             (el.getAttribute("data-i18n")||"").split("|").filter(Boolean).forEach(stmt=>{
                 const parts=stmt.split("=");
                 if(parts.length!=2)return;
