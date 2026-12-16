@@ -98,6 +98,9 @@ export default function initNavigation(hub){
                     const incomingHeader = parsedDoc.getElementById("header");
                     const adoptedHeader = document.adoptNode(incomingHeader);
                     document.getElementById("header").replaceWith(adoptedHeader);
+                    const incomingHead = parsedDoc.querySelector("head");
+                    const adoptedHead = document.adoptNode(incomingHead);
+                    document.querySelector("head").replaceWith(adoptedHead);
                     stopIntermediateLoadingScreen();
                     state.isBusy=false;
                 }catch(error){
