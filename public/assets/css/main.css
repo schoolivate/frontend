@@ -74,6 +74,7 @@ header{
     background: var(--danger-bg-hover);
 }
 .screen-error:empty{
+    min-width: 0px;
     width: 0px;
     height: 0px;
     margin: 0px;
