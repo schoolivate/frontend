@@ -15,7 +15,7 @@ export default async function initI18n(hub){
     const getLangFile=(url,lang)=>{
         const urlParts=url.pathname.split("/").filter(Boolean);
         const path=urlParts[urlParts.length-1].includes(".")?urlParts.slice(0,urlParts.length-1).join("/"):urlParts.join("/");
-        const finalURL=new URL(payload.data.url);
+        const finalURL=new URL(url);
         finalURL.pathname=(path?"/"+path:"")+"/"+lang;
         return finalURL;
     };
