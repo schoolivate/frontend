@@ -45,7 +45,7 @@ export default async function initI18n(hub){
                 if (!state.machines[key]) {
                     const i18n=new I18N({
                         getSupport:code=>langConfig.languages.findIndex(lang=>lang.code==code||(lang.code==code.split("-")[0]&&lang.region==code.split("-")[1]))!=-1,
-                        getData:async code=>await(await fetch(getLangFile(payload.data.url,langConfig.languages.find(lang=>lang.code==code||(lang.code==code.split("-")[0]&&lang.region==code.split("-")[1])).lang_file))).text(),
+                        getData:async code=>await(await fetch(getLangFile(new URL(window.location.href),langConfig.languages.find(lang=>lang.code==code||(lang.code==code.split("-")[0]&&lang.region==code.split("-")[1])).lang_file))).text(),
                         variables,
                         formatters
                     });
