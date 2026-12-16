@@ -58,5 +58,4 @@ export default async function initI18n(hub){
             } 
         } 
     });
-    
 }
