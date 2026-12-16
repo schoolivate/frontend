@@ -1,5 +1,6 @@
 const state={
-    machines:{}
+    machines:{},
+    currentLang:null
 };
 const variables={
     //...
@@ -9,6 +10,9 @@ const formatters={
 };
 export default async function initI18n(hub){
     const langConfig=await(await fetch("/lang.config.json")).json();
+    const currentLang=payload.data.url.pathname.split("/").filter(Boolean)[0];
+    console.log(currentLang);
+    state.currentLang=langConfig.languages.find(lang=>lang.path_prefix==currentLang).code||langConfig.default;
     const emitter=hub.register("i18n_handler","emitter",["navigator"]);
     const listener=hub.register("i18n_handler","listener",["navigator"],async event=>{
         if (event.src=="navigator") {
@@ -32,8 +36,7 @@ export default async function initI18n(hub){
                     state.machines[key]=i18n;
                 }
                 const currentI18n=state.machines[key];
-                const targetLang=payload.data.url.pathname.split("/").filter(Boolean)[0];
-                const language=await currentI18n.getLanguageAsync(langConfig.languages.find(lang=>lang.path_prefix==targetLang).code||langConfig.default);
+                const language=await currentI18n.getLanguageAsync(state.currentLang);
                 language.use();
             }
         } 
