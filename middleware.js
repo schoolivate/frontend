@@ -4,7 +4,14 @@ import renderables from "./server/renderable.js";
 const routes = JSON.parse(renderables["renderable_routes.json"]);
 const langData = JSON.parse(renderables["lang.config.json"]);
 const languagelessPaths = langData.languageless;
-const prefixes = langData.languages.map(lang => lang.code);
+const codeToPrefix = Object.fromEntries(
+    langData.languages.map(lang => [lang.code, lang.path_prefix])
+);
+const prefixToCode = Object.fromEntries(
+    langData.languages.map(lang => [lang.path_prefix, lang.code])
+);
+const prefixes = Object.keys(prefixToCode);
+const defaultPrefix = codeToPrefix[langData.default] || langData.default;
 export default async function middleware(request) {
     const url = new URL(request.url);
     if (/(index.html|index.htm)\/*$/.test(url.pathname)) {
@@ -15,11 +22,15 @@ export default async function middleware(request) {
     const firstPathPart = url.pathname.split("/").filter(Boolean)[0] || "";
     const secondPathPart = url.pathname.split("/").filter(Boolean)[1] || "";
     var languageUsed = "";
-    if (prefixes.includes(firstPathPart)) languageUsed = firstPathPart;
+    var prefixUsed = "";
+    if (prefixes.includes(firstPathPart)) {
+        prefixUsed = firstPathPart;
+        languageUsed = prefixToCode[firstPathPart];
+    }
     const cookieHeader = (request.headers.get ? request.headers.get('cookie') : request.headers['cookie']) || "";
     if (!languageUsed && languagelessPaths.includes(firstPathPart)) return;
     else if (languageUsed && languagelessPaths.includes(secondPathPart)) {
-        url.pathname = pathname.replace(new RegExp("^\\/?" + languageUsed + "\\/?"), "/");
+        url.pathname = pathname.replace(new RegExp("^\\/?" + prefixUsed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\/?"), "/");
         return Response.redirect(url, 302);
     }
     const cookies = Object.fromEntries(
@@ -49,16 +60,19 @@ export default async function middleware(request) {
     }
     if (languageUsed) return;
     const cookieLang = cookies['schoolivate_lang'];
-    if (cookieLang && prefixes.includes(cookieLang)) {
-        url.pathname = `/${cookieLang}${pathname.startsWith("/") ? pathname : "/" + pathname}`;
+    if (cookieLang && codeToPrefix[cookieLang]) {
+        url.pathname = `/${codeToPrefix[cookieLang]}${pathname.startsWith("/") ? pathname : "/" + pathname}`;
         return Response.redirect(url, 302);
     } else if (cookieLang) {
-        url.pathname = `/${langData.default}${pathname.startsWith("/") ? pathname : "/" + pathname}`;
+        url.pathname = `/${defaultPrefix}${pathname.startsWith("/") ? pathname : "/" + pathname}`;
         return Response.redirect(url, 302);
     }
     const acceptLangs = parseAcceptLanguage((request.headers.get('accept-language') || langData.default));
-    const targetLang = acceptLangs.filter(lang => prefixes.includes(lang.range) || prefixes.includes(lang.range.split(/-|_/)[0]))[0]?.range || langData.default;
-    url.pathname = `/${prefixes.includes(targetLang) ? targetLang : targetLang.split(/-|_/)[0]}${pathname.startsWith("/") ? pathname : "/" + pathname}`;
+    const matchedLang = langData.languages.find(l =>
+        acceptLangs.some(lang => lang.range === l.code || l.code === lang.range.split(/_|-/)[0])
+    );
+    const targetPrefix = matchedLang ? codeToPrefix[matchedLang.code] : defaultPrefix;
+    url.pathname = `/${targetPrefix}${pathname.startsWith("/") ? pathname : "/" + pathname}`;
     return Response.redirect(url, 302);
 }
 export const config = {
