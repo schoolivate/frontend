@@ -160,7 +160,7 @@ function syncAttributes(targetEl, nextEl) {
         }
     }
 }
-export function diffElement(currentEl, nextEl) {
+function diffElement(currentEl, nextEl) {
     if (!currentEl || !nextEl) return;
     if (currentEl.tagName !== nextEl.tagName) {
         const replacement = document.adoptNode(nextEl.cloneNode(true));
@@ -217,7 +217,7 @@ export function diffElement(currentEl, nextEl) {
         }
     }
 }
-export function diffHead(currentHead, nextHead) {
+function diffHead(currentHead, nextHead) {
     if (!currentHead || !nextHead) return;
     const isProtected = isProtectedHeadNode;
     const currentMutableByKey = new Map();
