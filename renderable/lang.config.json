@@ -8,6 +8,13 @@
             "rtl":false
         },
         {
+            "code":"jp",
+            "region":"JP",
+            "path_prefix":"jp",
+            "lang_file":"jp.lang",
+            "rtl":false
+        },
+        {
             "code":"ar",
             "region":"EG",
             "path_prefix":"ar",
