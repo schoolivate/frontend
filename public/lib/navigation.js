@@ -283,10 +283,13 @@ export default function initNavigation(hub){
                     const parsedDoc = parser.parseFromString(text, "text/html");
                     const incomingHeader = parsedDoc.getElementById("header");
                     const adoptedHeader = document.adoptNode(incomingHeader);
-                    document.getElementById("header").replaceWith(adoptedHeader);
+                    diffElement(document.getElementById("header"),adoptedHeader);
+                    const incomingFooter = parsedDoc.getElementById("footer");
+                    const adoptedFooter = document.adoptNode(incomingFooter);
+                    diffElement(document.getElementById("footer"),adoptedFooter);
                     const incomingHead = parsedDoc.querySelector("head");
                     const adoptedHead = document.adoptNode(incomingHead);
-                    document.querySelector("head").replaceWith(adoptedHead);
+                    diffHead(document.querySelector("head"),adoptedHead);
                     stopIntermediateLoadingScreen();
                     state.isBusy=false;
                 }catch(error){
@@ -319,7 +322,7 @@ export default function initNavigation(hub){
             const parsedDoc = parser.parseFromString(text, "text/html");
             const incomingMain = parsedDoc.getElementById("main");
             const adoptedMain = document.adoptNode(incomingMain);
-            document.getElementById("main").replaceWith(adoptedMain);
+            diffHead(document.getElementById("main"),adoptedMain);
             await hub.emit(emitter,{
                 type:"navigation",
                 data:{
