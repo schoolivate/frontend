@@ -72,7 +72,7 @@ function showError(error){
             action: "Please reload the page.",
         }
     };
-    const lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+    const lang = document.documentElement.lang;
     const t = messages[lang] || messages.en;
     const detail = error.message || error.error?.stack || error.error?.message || error.event?.message;
     ils.querySelector(".screen-error").innerHTML = [
