@@ -12,18 +12,18 @@ export default async function initI18n(hub){
     const langConfig=await(await fetch("/lang.config.json")).json();
     const currentLang=(new URL(window.location.href)).pathname.split("/").filter(Boolean)[0];
     state.currentLang=langConfig.languages.find(lang=>lang.path_prefix==currentLang)?.code||langConfig.default;
+    const getLangFile=(url,lang)=>{
+        const urlParts=url.pathname.split("/").filter(Boolean);
+        const path=urlParts[urlParts.length-1].includes(".")?urlParts.slice(0,urlParts.length-1).join("/"):urlParts.join("/");
+        const finalURL=new URL(payload.data.url);
+        finalURL.pathname=(path?"/"+path:"")+"/"+lang;
+        return finalURL;
+    };
     const emitter=hub.register("i18n_handler","emitter",["navigator","language_switcher"]);
     const listener=hub.register("i18n_handler","listener",["navigator","language_switcher"],async event=>{
         if (event.src=="navigator") {
             const payload=event.payload;
             if (payload.type=="navigation") {
-                const getLangFile=(url,lang)=>{
-                    const urlParts=url.pathname.split("/").filter(Boolean);
-                    const path=urlParts[urlParts.length-1].includes(".")?urlParts.slice(0,urlParts.length-1).join("/"):urlParts.join("/");
-                    const finalURL=new URL(payload.data.url);
-                    finalURL.pathname=(path?"/"+path:"")+"/"+lang;
-                    return finalURL;
-                };
                 const key=payload.data.url.pathname.split("/").filter(Boolean).slice(1).join("/");
                 if (!state.machines[key]) {
                     const i18n=new I18N({
