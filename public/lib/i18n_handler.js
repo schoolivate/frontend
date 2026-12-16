@@ -52,6 +52,14 @@ export default async function initI18n(hub){
                     state.machines[key]=i18n;
                 }
                 state.currentLang=payload.data.lang;
+                const newURL=new URL(window.location.href);
+                newURL.pathname=langConfig.languages.find(lang=>lang.code==payload.data.lang||(lang.code==payload.data.lang.split("-")[0]&&lang.region==payload.data.lang.split("-")[1])).prefix+"/"+newURL.pathname.split("/").filter(Boolean).slice(1).join("/")
+                await hub.emit(emitter,{
+                    type:"language_switch",
+                    data:{
+                        url:newURL
+                    }
+                })
                 const currentI18n=state.machines[key];
                 const language=await currentI18n.getLanguageAsync(state.currentLang);
                 language.use();
