@@ -64,6 +64,7 @@ export default async function initI18n(hub){
                 const language=await currentI18n.getLanguageAsync(state.currentLang);
                 language.use();
                 document.documentElement.dir=langConfig.languages.find(lang=>lang.code==state.currentLang).rtl?"rtl":"ltr";
+                document.documentElement.lang=state.currentLang;
             } 
         } 
     });
