@@ -28,6 +28,7 @@ const ils=document.getElementById("page-intermediate-loading-screen");
 function startIntermediateLoadingScreen(){
     ils.style.display="block";
     document.getElementById("root").inert=true;
+    ils.querySelector(".screen-error").innerHTML = "";
 }
 function stopIntermediateLoadingScreen(){
     ils.style.display="none";
