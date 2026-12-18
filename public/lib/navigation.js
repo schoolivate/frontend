@@ -277,7 +277,7 @@ export default function initNavigation(hub){
                 const currentId=state.busyId=Math.random();
                 startIntermediateLoadingScreen();
                 try{
-                    history.pushState({}, "", payload.data.url)
+                    history.pushState({}, "", payload.data.url);
                     const response=await fetch(payload.data.url);
                     if (!response.ok) throw new Error(`Failed to navigate to ${payload.data.url.pathname}: Status Code ${response.status}`);
                     const text=await response.text();
@@ -328,6 +328,15 @@ export default function initNavigation(hub){
             const adoptedMain = document.adoptNode(incomingMain);
             if (currentId!==state.busyId) return;
             diffElement(document.getElementById("main"),adoptedMain);
+            const incomingHeader = parsedDoc.getElementById("header");
+            const adoptedHeader = document.adoptNode(incomingHeader);
+            diffElement(document.getElementById("header"),adoptedHeader);
+            const incomingFooter = parsedDoc.getElementById("footer");
+            const adoptedFooter = document.adoptNode(incomingFooter);
+            diffElement(document.getElementById("footer"),adoptedFooter);
+            const incomingHead = parsedDoc.querySelector("head");
+            const adoptedHead = document.adoptNode(incomingHead);
+            diffHead(document.querySelector("head"),adoptedHead);
             await hub.emit(emitter,{
                 type:"navigation",
                 data:{
