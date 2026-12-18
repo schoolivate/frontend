@@ -35,6 +35,7 @@ export default async function initI18n(hub){
                     state.machines[key]=i18n;
                 }
                 const currentI18n=state.machines[key];
+                state.currentLang=langConfig.languages.find(lang=>lang.path_prefix==window.location.pathname.split("/").filter(Boolean)[0]).code;
                 const language=await currentI18n.getLanguageAsync(state.currentLang);
                 language.use();
             }
