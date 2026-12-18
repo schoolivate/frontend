@@ -346,6 +346,7 @@ export default function initNavigation(hub){
         const state = event.state;
         const currentId=state.busyId=Math.random();
         startIntermediateLoadingScreen();
+        const url=window.location;
         try{
             const response=await fetch(url);
             if (!response.ok) throw new Error(`Failed to navigate to ${url.pathname}: Status Code ${response.status}`);
