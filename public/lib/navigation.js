@@ -327,6 +327,7 @@ export default function initNavigation(hub){
             const incomingMain = parsedDoc.getElementById("main");
             const adoptedMain = document.adoptNode(incomingMain);
             if (currentId!==state.busyId) return;
+            history.pushState({}, "", url);
             diffElement(document.getElementById("main"),adoptedMain);
             const incomingHeader = parsedDoc.getElementById("header");
             const adoptedHeader = document.adoptNode(incomingHeader);
@@ -345,7 +346,6 @@ export default function initNavigation(hub){
             });
             if (currentId!==state.busyId) return;
             activateScripts(document.getElementById("main"));
-            history.pushState({}, "", url);
             stopIntermediateLoadingScreen();
             state.busyId=null;
         }catch(error){
