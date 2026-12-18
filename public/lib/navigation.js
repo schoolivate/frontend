@@ -277,6 +277,7 @@ export default function initNavigation(hub){
                 const currentId=state.busyId=Math.random();
                 startIntermediateLoadingScreen();
                 try{
+                    history.pushState({}, "", payload.data.url)
                     const response=await fetch(payload.data.url);
                     if (!response.ok) throw new Error(`Failed to navigate to ${payload.data.url.pathname}: Status Code ${response.status}`);
                     const text=await response.text();
