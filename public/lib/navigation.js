@@ -342,7 +342,7 @@ export default function initNavigation(hub){
             showError(error);
         }
     });
-    window.addEventListener("popstate", (event) => {
+    window.addEventListener("popstate", async event => {
         const state = event.state;
         const currentId=state.busyId=Math.random();
         startIntermediateLoadingScreen();
