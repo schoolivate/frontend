@@ -38,6 +38,8 @@ export default async function initI18n(hub){
                 state.currentLang=langConfig.languages.find(lang=>lang.path_prefix==window.location.pathname.split("/").filter(Boolean)[0]).code;
                 const language=await currentI18n.getLanguageAsync(state.currentLang);
                 language.use();
+                document.documentElement.dir=langConfig.languages.find(lang=>lang.code==state.currentLang).rtl?"rtl":"ltr";
+                document.documentElement.lang=state.currentLang;
             }
         } else if (event.src=="language_switcher") {
             const payload=event.payload;
@@ -60,7 +62,7 @@ export default async function initI18n(hub){
                     data:{
                         url:newURL
                     }
-                })
+                });
                 const currentI18n=state.machines[key];
                 const language=await currentI18n.getLanguageAsync(state.currentLang);
                 language.use();
