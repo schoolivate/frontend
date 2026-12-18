@@ -1,5 +1,5 @@
 const state={
-    isBusy:false
+    busyId:null
 }
 function getURL(anchor) {
     const base = window.location.origin;
@@ -268,13 +268,13 @@ function diffHead(currentHead, nextHead) {
     });
 }
 export default function initNavigation(hub){
+    history.replaceState({}, "", location.href);
     const emitter=hub.register("navigator","emitter",["i18n_handler"]);
     const listener=hub.register("navigator","listener",["i18n_handler"],async event=>{
         if (event.src=="i18n_handler") {
             const payload=event.payload;
             if (payload.type=="language_switch") {
-                if (state.isBusy) return;
-                state.isBusy=true;
+                const currentId=state.busyId=Math.random();
                 startIntermediateLoadingScreen();
                 try{
                     const response=await fetch(payload.data.url);
@@ -284,6 +284,7 @@ export default function initNavigation(hub){
                     const parsedDoc = parser.parseFromString(text, "text/html");
                     const incomingHeader = parsedDoc.getElementById("header");
                     const adoptedHeader = document.adoptNode(incomingHeader);
+                    if (currentId!==state.busyId) return;
                     diffElement(document.getElementById("header"),adoptedHeader);
                     const incomingFooter = parsedDoc.getElementById("footer");
                     const adoptedFooter = document.adoptNode(incomingFooter);
@@ -292,7 +293,7 @@ export default function initNavigation(hub){
                     const adoptedHead = document.adoptNode(incomingHead);
                     diffHead(document.querySelector("head"),adoptedHead);
                     stopIntermediateLoadingScreen();
-                    state.isBusy=false;
+                    state.busyId=null;
                 }catch(error){
                     showError(error);
                 }   
@@ -312,8 +313,8 @@ export default function initNavigation(hub){
         if(!closestA) return;
         const url=getURL(closestA);
         if(!url) return;
-        if (state.isBusy) return;
-        state.isBusy=true;
+        if (state.busyId) return;
+        const currentId=state.busyId=Math.random();
         event.preventDefault();
         startIntermediateLoadingScreen();
         try{
@@ -324,18 +325,58 @@ export default function initNavigation(hub){
             const parsedDoc = parser.parseFromString(text, "text/html");
             const incomingMain = parsedDoc.getElementById("main");
             const adoptedMain = document.adoptNode(incomingMain);
-            diffHead(document.getElementById("main"),adoptedMain);
+            if (currentId!==state.busyId) return;
+            diffElement(document.getElementById("main"),adoptedMain);
             await hub.emit(emitter,{
                 type:"navigation",
                 data:{
                     url
                 }
             });
+            if (currentId!==state.busyId) return;
             activateScripts(document.getElementById("main"));
+            history.pushState({}, "", url);
             stopIntermediateLoadingScreen();
-            state.isBusy=false;
+            state.busyId=null;
         }catch(error){
             showError(error);
-        }   
-    })
+        }
+    });
+    window.addEventListener("popstate", (event) => {
+        const state = event.state;
+        const currentId=state.busyId=Math.random();
+        startIntermediateLoadingScreen();
+        try{
+            const response=await fetch(url);
+            if (!response.ok) throw new Error(`Failed to navigate to ${url.pathname}: Status Code ${response.status}`);
+            const text=await response.text();
+            const parser = new DOMParser();
+            const parsedDoc = parser.parseFromString(text, "text/html");
+            const incomingMain = parsedDoc.getElementById("main");
+            const adoptedMain = document.adoptNode(incomingMain);
+            if (currentId!==state.busyId) return;
+            diffElement(document.getElementById("main"),adoptedMain);
+            const incomingHeader = parsedDoc.getElementById("header");
+            const adoptedHeader = document.adoptNode(incomingHeader);
+            diffElement(document.getElementById("header"),adoptedHeader);
+            const incomingFooter = parsedDoc.getElementById("footer");
+            const adoptedFooter = document.adoptNode(incomingFooter);
+            diffElement(document.getElementById("footer"),adoptedFooter);
+            const incomingHead = parsedDoc.querySelector("head");
+            const adoptedHead = document.adoptNode(incomingHead);
+            diffHead(document.querySelector("head"),adoptedHead);
+            await hub.emit(emitter,{
+                type:"navigation",
+                data:{
+                    url
+                }
+            });
+            if (currentId!==state.busyId) return;
+            activateScripts(document.getElementById("main"));
+            stopIntermediateLoadingScreen();
+            state.busyId=null;
+        }catch(error){
+            showError(error);
+        }
+    });
 }
