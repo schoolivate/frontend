@@ -1,0 +1,64 @@
+;; ==========================================
+;; Schoolivate - 日本語言語ファイル (ja)
+;; ==========================================
+<!page
+    ;; ページメタデータおよびSEOラベル
+    title=Schoolivate - ホーム
+    description=学校のお知らせ、活動、およびコミュニティ連携のための公式生徒運営プラットフォーム。
+
+    ;; Open Graph (OG) ソーシャルカードラベル
+    og.title=Schoolivate - ホーム
+    og.description=学校のお知らせ、活動、およびコミュニティ連携のための公式生徒運営プラットフォーム。
+    og.image.url=https://schoolivate.vercel.app/assets/images/og-cover.png
+    og.image.width=1200
+    og.image.height=630
+
+    ;;JSON LD データ - @graph[2].name のタイトルを編集
+    jsonld=++{
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Organization",
+                    "@id": "https://schoolivate.vercel.app/#organization",
+                    "name": "Schoolivate",
+                    "url": "https://schoolivate.vercel.app",
+                    "logo": "https://schoolivate.vercel.app/assets/images/logo.png"
+                },
+                {
+                    "@type": "WebSite",
+                    "@id": "https://schoolivate.vercel.app/#website",
+                    "url": "https://schoolivate.vercel.app",
+                    "name": "Schoolivate",
+                    "publisher": {
+                        "@id": "https://schoolivate.vercel.app/#organization"
+                    }
+                },
+                {
+                    "@type": "WebPage",
+                    "@id": "https://schoolivate.vercel.app/[[[LANG]]]/[[[CURRENT_URI]]]#webpage",
+                    "url": "https://schoolivate.vercel.app/[[[LANG]]]/[[[CURRENT_URI]]]",
+                    "name": "Schoolivate - ホーム",
+                    "isPartOf": {
+                        "@id": "https://schoolivate.vercel.app/#website"
+                    },
+                    "about": {
+                        "@id": "https://schoolivate.vercel.app/#organization"
+                    }
+                }
+            ]
+        }++
+    <!header
+        home.alt=ホーム
+        <!nav
+            signin=サインイン
+            
+!>page
+<!manifest
+    name=Schoolivate
+    name.short=Schoolivate
+    description=学校のお知らせ、活動、およびコミュニティ連携のための公式生徒運営プラットフォーム。
+!>manifest
+<!loading
+    title=読み込み中...
+    intermediate=お待ちください...
+!>loading
